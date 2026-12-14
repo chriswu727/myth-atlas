@@ -1,9 +1,8 @@
-import { Suspense } from "react";
-import Image from "next/image";
+import ComparisonReader from "../ComparisonReader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import NarrativeCompare from "@/components/NarrativeCompare";
+import styles from "@/components/NarrativeCompare.module.css";
 import topic from "../../../../../data/comparisons/sunken-worlds.json";
 import type { ComparisonTopic } from "@/lib/comparison";
 import { isLocale } from "@/lib/i18n";
@@ -36,79 +35,20 @@ export default async function SunkenWorldsPage({
   if (!isLocale(locale)) notFound();
   const zh = locale === "zh";
   return (
-    <div className="site-shell comparison-page">
-      <nav
-        className="comparison-topics"
-        aria-label={zh ? "对照专题" : "Comparison topics"}
-      >
-        <Link href={`/${locale}/compare`}>
-          {zh ? "01 洪水之后" : "01 After the flood"}
-        </Link>
-        <Link href={`/${locale}/compare/sunken-worlds`} aria-current="page">
-          {zh ? "02 沉没的世界" : "02 Sunken worlds"}
-        </Link>
-      </nav>
-      <header className="comparison-hero sunken-hero">
-        <div>
-          <p className="eyebrow">PATTERNS ACROSS WORLDS / 02</p>
-          <h1>
-            {zh
-              ? "陆地沉没之后，\n故事留下什么？"
-              : "When land disappears,\nwhat remains?"}
-          </h1>
-          <p>
-            {zh
-              ? "从太平洋的姆大陆，到大西洋的亚特兰蒂斯。"
-              : "From Mu in the Pacific to Atlantis in the Atlantic."}
-          </p>
-          <span>
-            {zh
-              ? "繁盛的国度、突如其来的灾变、被海水吞没的家园。把两则叙事放在一起，既看相似的转折，也看幸存、衰退与记忆如何走向不同的结局。"
-              : "Prosperous realms, catastrophe and homelands engulfed by water. Follow the echoes, then see how survival, loss and remembrance lead in different directions."}
-          </span>
-          <a className="button-primary" href="#narratives">
-            {zh ? "并读姆大陆与亚特兰蒂斯" : "Read Mu alongside Atlantis"} ↓
-          </a>
-        </div>
-        <figure className="sunken-map">
-          <Image
-            src="/images/entries/mu.jpg"
-            alt={
-              zh
-                ? "丘奇沃德绘制的姆大陆想象地图"
-                : "Churchward’s imagined map of Mu"
-            }
-            width={1000}
-            height={787}
-            sizes="(max-width: 760px) 100vw, 40vw"
-          />
-          <figcaption>
-            <span>{zh ? "一幅传说中的地图" : "A map of an imagined land"}</span>
-            {zh
-              ? "丘奇沃德所绘 · 公有领域。呈现作者的设想，并非古地理复原。"
-              : "Drawn by Churchward · public domain. The author’s proposal, not a reconstruction of ancient geography."}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Golden-age-mu-map.jpg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {zh ? "查看图源" : "Image source"} ↗
-            </a>
-          </figcaption>
-        </figure>
-      </header>
+    <div className={`site-shell ${styles.page}`}>
+      <ComparisonReader topic={topic as ComparisonTopic} locale={locale} />
       <section
         className="account-dates"
         aria-label={zh ? "版本年代" : "Dates of the accounts"}
       >
         <div>
           <p className="eyebrow">
-            {zh ? "先认清：谁在何时讲述" : "WHO TELLS THE STORY, AND WHEN?"}
+            {zh ? "谁在什么时候讲述了这些故事？" : "WHO TELLS THE STORY, AND WHEN?"}
           </p>
           <p>
             {zh
-              ? "以下标的是文本年代。故事自称的远古年代，不作为已经证实的历史日期。"
-              : "These dates belong to the texts. Dates claimed inside a story are not treated as established historical dates."}
+              ? "以下是文本写成或出版的年代，故事中的年代则属于传说。"
+              : "These dates tell us when the stories were written or published, not when the lands were said to have sunk."}
           </p>
         </div>
         <div>
@@ -130,17 +70,6 @@ export default async function SunkenWorldsPage({
           </p>
         </div>
       </section>
-      <div id="narratives">
-        <Suspense
-          fallback={
-            <p className="atlas-loading">
-              {zh ? "正在展开对照…" : "Opening the comparison…"}
-            </p>
-          }
-        >
-          <NarrativeCompare topic={topic as ComparisonTopic} locale={locale} />
-        </Suspense>
-      </div>
       <section className="comparison-context">
         <div>
           <p className="eyebrow">
@@ -153,8 +82,8 @@ export default async function SunkenWorldsPage({
           </h2>
           <p>
             {zh
-              ? "水淹没世界，是相似的转折；此后的生活却可能是重建、衰退，或文本没有交代的空白。继续比较洪水故事，看看舟船、山地、治水与耕作把叙事带向哪里。"
-              : "Water engulfing a world is a shared turning point. What follows may be rebuilding, loss or an unstated future. Compare flood accounts to follow vessels, mountains, waterworks and cultivation."}
+              ? "洪水退去，诺亚筑起祭坛，丢卡利翁和皮拉把石头抛向身后。在大禹的故事里，人们终于又能耕种了。"
+              : "Noah builds an altar. Deucalion and Pyrrha throw stones behind them. In the story of Yu, people can finally farm the land again."}
           </p>
           <Link href={`/${locale}/compare#narratives`}>
             {zh
@@ -169,13 +98,13 @@ export default async function SunkenWorldsPage({
           </p>
           <h2>
             {zh
-              ? "相似的名字，各自的来历"
-              : "Related names, distinct histories"}
+              ? "一片大陆，一座城"
+              : "A continent and a city"}
           </h2>
           <p>
             {zh
-              ? "沉没大陆与失落城池可以放在一起阅读，但每一则都需要自己的版本与出处。相似的图景，是比较的起点。"
-              : "Sunken continents and lost cities invite comparison. Each still needs its own account and sources; resemblance is a starting point."}
+              ? "再读两个失落之地的故事：雷姆利亚大陆和布列塔尼传说中的伊斯城。"
+              : "Explore two more lost places: the continent of Lemuria and the city of Ys in Breton legend."}
           </p>
           <div className="sunken-related">
             <Link href={`/${locale}/entry/lemuria`}>

@@ -1,0 +1,192 @@
+{
+  "worlds": [
+    {
+      "id": "jaguar",
+      "name": { "en": "Jaguar Sun", "zh": "豹之纪" },
+      "years": 676,
+      "description": { "en": "The story begins with a meal. The Sun gives each animal its food. For the first people, the storyteller leaves us a name from the calendar, Seven Grass. What they ate remains a mystery.", "zh": "故事从一顿饭讲起。太阳给每一种动物分了食物。说到最早的人吃什么，讲述者只留下一个历法里的名字：「七草」。它究竟指什么，至今无人能确定。" },
+      "endingId": "jaguars",
+      "ending": { "en": "The Jaguars", "zh": "群豹噬人" },
+      "event": { "en": "On a day called Four Jaguar, the jaguars began to eat the people. Thirteen years later, under the same day sign, the last people perished and the Sun disappeared.", "zh": "在一个名为「四豹」的日子，美洲豹开始吞食人类。十三年后，又逢「四豹」日，最后的人也死去了，太阳随之消失。" },
+      "question": { "en": "When the beasts came, who fell prey?", "zh": "猛兽来袭，谁成了猎物？" },
+      "echoes": [
+        {
+          "name": { "en": "Nahua", "zh": "纳瓦" },
+          "title": { "en": "The first people", "zh": "最早的人类" },
+          "text": { "en": "The jaguars hunted for thirteen years. When the last person died, the first sun went dark.", "zh": "美洲豹吞食人类，持续了十三年。最后一个人死去，第一轮太阳也随之消失。" },
+          "source": { "en": "Legend of the Suns (1558) · UNAM, pp. 119–122", "zh": "《诸太阳传说》（1558 年）· 墨西哥国立自治大学，第 119–122 页" },
+          "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+        },
+        {
+          "name": { "en": "China", "zh": "中国" },
+          "title": { "en": "People beneath a broken sky", "zh": "破天之下的凡人" },
+          "text": { "en": "Beasts devoured people and fierce birds seized the frail. Nüwa mended the sky and saved the world.", "zh": "猛兽吃人，鸷鸟掳走老弱。女娲用五色石补好了天，这个世界得以延续。" },
+          "source": { "en": "Huainanzi · Lanming xun, §9", "zh": "《淮南子·览冥训》第九节" },
+          "url": "https://ctext.org/text.pl?if=gb&node=3125&remap=gb"
+        },
+        {
+          "name": { "en": "Norse", "zh": "北欧" },
+          "title": { "en": "Odin himself", "zh": "主神奥丁" },
+          "text": { "en": "At Ragnarök the wolf Fenrir kills Odin. His son Víðarr tears the wolf’s jaws apart in revenge.", "zh": "诸神黄昏时，巨狼芬里尔杀死了奥丁。奥丁之子维达尔撕开狼的上下颚，为父报仇。" },
+          "source": { "en": "Poetic Edda · Vafþrúðnismál, 52–53", "zh": "《诗体埃达·瓦夫苏鲁特尼尔之歌》52–53 节" },
+          "url": "https://en.wikisource.org/wiki/The_Poetic_Edda_%28tr._Bellows%29/Vafthruthnismol"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "name": { "en": "Wind Sun", "zh": "风之纪" },
+      "years": 364,
+      "description": { "en": "We know the people of the second age by their houses and their trees. The story gives a name to the food that sustained them for more than three centuries: Twelve Serpent.", "zh": "关于第二纪的人怎样生活，传说只留了寥寥几笔：他们的房屋，他们的树，还有供养了他们三个多世纪的食物，名叫「十二蛇」。" },
+      "endingId": "hurricane",
+      "ending": { "en": "The Hurricane", "zh": "狂风席卷" },
+      "event": { "en": "In a single day the wind carried off the trees, the houses, even the Sun. As the people were swept away, they turned into monkeys.", "zh": "只一天，狂风就卷走了树木、房屋，连太阳也一并卷走。人们随风而去，化作了猴子。" },
+      "question": { "en": "What remains when a world is swept away?", "zh": "一个世界被席卷而去，还留下什么？" },
+      "echoes": [
+        {
+          "name": { "en": "Nahua", "zh": "纳瓦" },
+          "title": { "en": "People turned into monkeys", "zh": "人化为猴" },
+          "text": { "en": "The wind carried off houses, trees and even the sun. The people caught in it became monkeys.", "zh": "大风卷走了房屋、树木，甚至太阳。被卷走的人变成了猴子。" },
+          "source": { "en": "Legend of the Suns (1558) · UNAM, pp. 119–122", "zh": "《诸太阳传说》（1558 年）· 墨西哥国立自治大学，第 119–122 页" },
+          "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+        },
+        {
+          "name": { "en": "K’iche’ Maya", "zh": "基切玛雅" },
+          "title": { "en": "The wooden people’s descendants", "zh": "木人的后裔" },
+          "text": { "en": "A flood destroyed the wooden people. Their descendants, the spider monkeys, still live in the forest.", "zh": "洪水毁掉了木头雕成的人。他们的后裔蜘蛛猴至今仍生活在森林里。" },
+          "source": { "en": "Popol Vuh · tr. Allen J. Christenson, pp. 72–75", "zh": "《波波尔·乌》克里斯滕森译本，第 72–75 页" },
+          "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=75"
+        },
+        {
+          "name": { "en": "Buddhist", "zh": "佛教" },
+          "title": { "en": "Not even a speck of dust", "zh": "连微尘都不剩" },
+          "text": { "en": "In Vasubandhu’s account, after fifty-six fires and seven floods, colliding winds scatter every last particle of the world.", "zh": "世亲写道，历经五十六次火灾、七次水灾，狂风相击，把世间最后一粒微尘也吹散了。" },
+          "source": { "en": "Vasubandhu · Abhidharmakośabhāṣya, fasc. 12", "zh": "世亲《阿毘达磨俱舍论》卷十二" },
+          "url": "https://deerpark.app/cbeta/T1558/12"
+        }
+      ]
+    },
+    {
+      "id": "rain",
+      "name": { "en": "Rain Sun", "zh": "雨之纪" },
+      "years": 312,
+      "description": { "en": "The third age was the shortest of the four. Its people lived on Seven Flint. The 1558 account calls them pipiltin, children. Even on the last day of their world, they were still children.", "zh": "第三纪最短。人们靠「七燧石」为食。1558 年的传说称他们为 pipiltin，意为「孩子」。直到这个世界的最后一天，他们也还是孩子。" },
+      "endingId": "fire",
+      "ending": { "en": "The Rain of Fire", "zh": "火雨降世" },
+      "event": { "en": "On the day Four Rain, fire fell from the sky. Every house burned, and so did the Sun itself. In a single day the people became birds.", "zh": "「四雨」日，天上落下的竟是火。家家户户的房子都烧了起来，连太阳也在燃烧。一日之间，人们化作了禽鸟。" },
+      "question": { "en": "How did the sky set the earth on fire?", "zh": "天上的火，如何烧到了人间？" },
+      "echoes": [
+        {
+          "name": { "en": "Nahua", "zh": "纳瓦" },
+          "title": { "en": "A downpour of fire", "zh": "天降火雨" },
+          "text": { "en": "Fire fell instead of water. In a single day every house burned and the people turned into birds.", "zh": "落下来的不是雨水，而是烈火。一日之间，房屋尽毁，人们化作飞鸟。" },
+          "source": { "en": "Legend of the Suns (1558) · UNAM, pp. 119–122", "zh": "《诸太阳传说》（1558 年）· 墨西哥国立自治大学，第 119–122 页" },
+          "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+        },
+        {
+          "name": { "en": "Hindu", "zh": "印度教" },
+          "title": { "en": "Seven rays, seven suns", "zh": "七道光变成七个太阳" },
+          "text": { "en": "Vishnu drew up the waters through seven rays. Each grew into a sun, scorching the earth bare.", "zh": "毗湿奴以七道日光吸尽世间的水。每道光都变成一轮太阳，把大地烧得光秃秃的。" },
+          "source": { "en": "Vishnu Purana · VI.3", "zh": "《毗湿奴往世书》第六卷第三章" },
+          "url": "https://www.wisdomlib.org/hinduism/book/vishnu-purana-wilson/d/doc116064.html"
+        },
+        {
+          "name": { "en": "Buddhist", "zh": "佛教" },
+          "title": { "en": "One sun at a time", "zh": "七轮太阳相继升起" },
+          "text": { "en": "The suns rose ages apart. At the sixth, Mount Sumeru smoked like a kiln. At the seventh, it caught fire.", "zh": "每隔漫长岁月，天上就多一轮太阳。第六轮升起时，须弥山像刚点火的陶窑一样冒烟。第七轮升起时，整座山烧了起来。" },
+          "source": { "en": "Dīrgha Āgama · fasc. 21, T 1, 138b", "zh": "《长阿含经》卷二十一，《大正藏》第一册 138b" },
+          "url": "https://deerpark.app/cbeta/T0001/21"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": { "en": "Water Sun", "zh": "水之纪" },
+      "years": 676,
+      "description": { "en": "The story calls the food of the fourth age Four Flower. For the first time we learn two of their names: Tata and his wife Nene. A god told them to hollow out an enormous cypress.", "zh": "传说把第四代人的食物称为「四花」。故事第一次让我们知道了其中两个人的名字：塔塔和他的妻子内内。一位神嘱咐他们，把一棵巨大的柏树掏空。" },
+      "endingId": "flood",
+      "ending": { "en": "The Great Flood", "zh": "大洪水" },
+      "event": { "en": "For fifty-two years water covered the hills. People became fish. Tata and Nene survived inside a hollow cypress, but when they roasted fish, the smoke reached the gods. Tezcatlipoca turned the pair into dogs.", "zh": "洪水淹没群山，五十二年不退。人们变成了鱼。塔塔和内内躲进树干逃过一劫，却因烤鱼的烟飘到了天上，被特斯卡特利波卡变成了狗。" },
+      "question": { "en": "Where did people take shelter?", "zh": "洪水来临时，人们躲在哪里？" },
+      "echoes": [
+        {
+          "name": { "en": "Nahua", "zh": "纳瓦" },
+          "title": { "en": "A hollow cypress", "zh": "一棵掏空的柏树" },
+          "text": { "en": "Tata and Nene hollowed out a great cypress and climbed inside as the sky fell.", "zh": "塔塔和内内掏空了一棵大柏树。天塌下来时，两人就躲进树干里。" },
+          "source": { "en": "Legend of the Suns (1558) · UNAM, pp. 119–122", "zh": "《诸太阳传说》（1558 年）· 墨西哥国立自治大学，第 119–122 页" },
+          "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=3"
+        },
+        {
+          "name": { "en": "Hopi", "zh": "霍皮" },
+          "title": { "en": "Hollow reeds", "zh": "中空的芦苇" },
+          "text": { "en": "Spider Woman sealed people inside reeds. They could hear the water rushing past.", "zh": "蜘蛛女把人们封在一根根芦苇里。他们听得见洪水从身边奔涌而过。" },
+          "source": { "en": "Frank Waters · Book of the Hopi, pp. 18–19", "zh": "弗兰克·沃特斯《霍皮之书》，第 18–19 页" },
+          "url": "https://bpi.edu/ourpages/auto/2017/9/13/54918222/Hopi%20Creation%20Myth.pdf#page=9"
+        },
+        {
+          "name": { "en": "Mesopotamia", "zh": "美索不达米亚" },
+          "title": { "en": "A boat with seven levels", "zh": "一艘七层大船" },
+          "text": { "en": "Utnapishtim took his family, craftspeople and animals aboard a boat as wide as it was long.", "zh": "乌特纳皮什提姆带着亲人、工匠和动物，登上一艘长宽相等的七层大船。" },
+          "source": { "en": "Epic of Gilgamesh · Tablet XI", "zh": "《吉尔伽美什史诗》第十一泥板" },
+          "url": "https://www.sjsu.edu/people/cynthia.rostankowski/courses/HUM177AF17/Lecture%2001%20Epic%20of%20Gilgamesh%20-%20Tablet%20XI.pdf#page=2"
+        },
+        {
+          "name": { "en": "Hebrew Bible", "zh": "希伯来圣经" },
+          "title": { "en": "Noah’s ark", "zh": "诺亚方舟" },
+          "text": { "en": "Noah and his family entered the ark. Animals came in pairs, and God shut the door behind them.", "zh": "诺亚全家登上方舟，动物成双成对地进入，神从外面关上了门。" },
+          "source": { "en": "Genesis · 7:7–16", "zh": "《创世记》7:7–16" },
+          "url": "https://bible.usccb.org/bible/genesis/7"
+        }
+      ],
+      "followUp": {
+        "question": { "en": "What did the birds bring back?", "zh": "人们放飞的鸟带回了什么？" },
+        "rows": [
+          {
+            "name": { "en": "Mesopotamia", "zh": "美索不达米亚" },
+            "title": { "en": "The raven stays away", "zh": "乌鸦一去不返" },
+            "text": { "en": "Utnapishtim releases a dove, then a swallow. Neither finds a perch. Both fly back to the boat. The raven sees the water receding, finds food and never returns.", "zh": "乌特纳皮什提姆先后放出鸽子和燕子。它们找不到落脚处，都飞回了船上。乌鸦看见水在退，找到了吃的，再也没回来。" },
+            "source": { "en": "Epic of Gilgamesh · Tablet XI", "zh": "《吉尔伽美什史诗》第十一泥板" },
+            "url": "https://www.sjsu.edu/people/cynthia.rostankowski/courses/HUM177AF17/Lecture%2001%20Epic%20of%20Gilgamesh%20-%20Tablet%20XI.pdf#page=3"
+          },
+          {
+            "name": { "en": "Hebrew Bible", "zh": "希伯来圣经" },
+            "title": { "en": "A single olive leaf", "zh": "一片橄榄叶" },
+            "text": { "en": "The first time Noah’s dove returns, he reaches out to take it in. The second time, it carries a fresh olive leaf. The third time, it doesn’t come back.", "zh": "鸽子第一次飞回来，诺亚伸手接它进方舟。第二次，它嘴里衔着一片刚摘下的橄榄叶。第三次，它没有再回来。" },
+            "source": { "en": "Genesis · 8:6–12", "zh": "《创世记》8:6–12" },
+            "url": "https://bible.usccb.org/bible/genesis/8"
+          },
+          {
+            "name": { "en": "Hopi", "zh": "霍皮" },
+            "title": { "en": "Every bird returns", "zh": "所有的鸟都回来了" },
+            "text": { "en": "After the Third World floods, the survivors send out one kind of bird after another. Every bird comes back exhausted. None has seen land.", "zh": "洪水淹没第三世界后，幸存者接连放出不同的鸟。它们全都筋疲力尽地飞了回来，没有一只看见陆地。" },
+            "source": { "en": "Frank Waters · Book of the Hopi, pp. 18–19", "zh": "弗兰克·沃特斯《霍皮之书》，第 18–19 页" },
+            "url": "https://bpi.edu/ourpages/auto/2017/9/13/54918222/Hopi%20Creation%20Myth.pdf#page=9"
+          }
+        ]
+      }
+    }
+  ],
+  "present": {
+    "name": { "en": "Movement Sun", "zh": "运动之纪" },
+    "description": { "en": "This is our Sun. At Teotihuacan, Nanahuatzin stepped into the fire and an eagle carried him into the sky. For four days the Sun called Four Movement stood perfectly still.", "zh": "这是我们生活的太阳纪。在特奥蒂瓦坎，纳纳瓦特辛投身烈火，一只鹰把他带上天空。这轮名为「四运动」的太阳，最初竟一动不动地停了四天。" },
+    "note": { "en": "Another account, the Annals of Cuauhtitlan, puts Water first and Wind last among the four past ages. It foretells earthquakes and famine at the end of ours.", "zh": "另一版本《夸乌蒂特兰编年史》把水之纪排在四个旧纪元之首，风之纪排在最后，并预言我们这一纪将终结于地震与饥荒。" }
+  },
+  "sources": [
+    {
+      "title": { "en": "Legend of the Suns (1558) · UNAM, pp. 119–122", "zh": "《诸太阳传说》（1558 年）· 墨西哥国立自治大学，第 119–122 页" },
+      "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+    },
+    {
+      "title": { "en": "Annals of Cuauhtitlan · alternate sequence and prophecy, pp. 194–195", "zh": "《夸乌蒂特兰编年史》· 不同的纪元次序与预言，第 194–195 页" },
+      "url": "https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625#page=13"
+    },
+    {
+      "title": { "en": "Roberto Moreno de los Arcos · four calendar names and their possible meanings, p. 206, n. 37", "zh": "罗伯托·莫雷诺·德洛斯阿尔科斯 · 四个历法名称及其解释，第 206 页注 37" },
+      "url": "https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625#page=24"
+    },
+    {
+      "title": { "en": "INAH · The Sun Stone. The atlas rearranges the four signs clockwise.", "zh": "墨西哥国家人类学与历史研究所 · 太阳石。本图将四个符号按顺时针重新排列。" },
+      "url": "https://www.inah.gob.mx/foto-del-dia/piedra-del-sol"
+    }
+  ]
+}

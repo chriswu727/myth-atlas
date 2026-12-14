@@ -1,59 +1,85 @@
 {
   "id": "sunken-worlds",
+  "ages": [
+    { "title": { "zh": "繁盛", "en": "Glory" }, "steps": ["world"] },
+    { "title": { "zh": "灾变", "en": "Ruin" }, "steps": ["cause"] },
+    { "title": { "zh": "沉没", "en": "Sinking" }, "steps": ["loss"] },
+    { "title": { "zh": "余响", "en": "Echoes" }, "steps": ["survival", "after"] }
+  ],
   "steps": [
     {
       "id": "world",
       "title": {
-        "zh": "繁盛的世界",
-        "en": "A flourishing world"
+        "zh": "盛时",
+        "en": "Prosperity"
       },
       "question": {
-        "zh": "失去的地方原来是什么样？",
-        "en": "What kind of place is lost?"
+        "zh": "沉没之前，那里是什么样子？",
+        "en": "What was the lost land like?"
+      },
+      "parallel": {
+        "zh": "从丘奇沃德笔下的姆大陆，到柏拉图笔下的亚特兰蒂斯，两片富饶的土地都被海水环绕。",
+        "en": "Churchward and Plato both imagine a wealthy land surrounded by sea."
       }
     },
     {
       "id": "cause",
       "title": {
-        "zh": "灾变的缘由",
-        "en": "The turning point"
+        "zh": "变故",
+        "en": "Trouble"
       },
       "question": {
-        "zh": "故事怎样解释世界的破裂？",
-        "en": "How does the account explain the rupture?"
+        "zh": "最早的警讯是什么？",
+        "en": "What first signals trouble?"
+      },
+      "parallel": {
+        "zh": "两个故事都在陆地沉没前露出了不祥的征兆。一处要看脚下的大地，另一处要看掌权的人。",
+        "en": "Both stories hint at trouble before the land sinks. One looks to the ground underfoot, the other to the rulers."
       }
     },
     {
       "id": "loss",
       "title": {
-        "zh": "陆地消失",
-        "en": "Land disappears"
+        "zh": "沉没",
+        "en": "Sinking"
       },
       "question": {
-        "zh": "灾难如何改变熟悉的地理？",
-        "en": "How does catastrophe reshape the land?"
+        "zh": "陆地沉没用了多久？",
+        "en": "How quickly did the land vanish?"
+      },
+      "parallel": {
+        "zh": "两个故事都写到了地震。等到海水涌来，整片陆地转眼就消失了。",
+        "en": "Both stories describe earthquakes and a sudden rush of water. Each tells us how little time it took to lose an entire land."
       }
     },
     {
       "id": "survival",
       "title": {
-        "zh": "谁留下来",
-        "en": "Who remains?"
+        "zh": "幸存",
+        "en": "Survivors"
       },
       "question": {
-        "zh": "文本有没有交代幸存者？",
-        "en": "Does the text describe survivors?"
+        "zh": "有人逃出来吗？",
+        "en": "Did anyone escape?"
+      },
+      "parallel": {
+        "zh": "两篇都写到海水吞没陆地。只有一篇接着讲了当地人的命运。",
+        "en": "Both accounts describe the land disappearing under the sea. Only one follows the people who lived there."
       }
     },
     {
       "id": "after",
       "title": {
-        "zh": "此后的世界",
-        "en": "What follows?"
+        "zh": "记忆",
+        "en": "Memory"
       },
       "question": {
-        "zh": "沉没之后，还有重建或记忆吗？",
-        "en": "Does rebuilding or remembrance follow?"
+        "zh": "谁还记得那片土地？",
+        "en": "Who remembers the lost land?"
+      },
+      "parallel": {
+        "zh": "两片土地都没有重见天日。人们还能把它们的故事讲下去吗？",
+        "en": "Neither land rises again. Can its story outlast it?"
       }
     }
   ],
@@ -152,8 +178,8 @@
           "id": "mu-world",
           "step": "world",
           "title": {
-            "zh": "海洋中央的文明",
-            "en": "Civilization amid the ocean"
+            "zh": "太平洋上的大陆",
+            "en": "A Pacific continent"
           },
           "text": {
             "zh": "丘奇沃德把姆描绘为太平洋上的繁盛大陆。",
@@ -173,8 +199,8 @@
           "id": "mu-cause",
           "step": "cause",
           "title": {
-            "zh": "灾变之后，再次灾变",
-            "en": "Catastrophe returns"
+            "zh": "地震与火山",
+            "en": "Quakes and eruptions"
           },
           "text": {
             "zh": "书中先写地震与火山，随后重建城市；数代之后，灾变再临。",
@@ -194,8 +220,8 @@
           "id": "mu-loss",
           "step": "loss",
           "title": {
-            "zh": "一夜之间沉入海中",
-            "en": "A night of submergence"
+            "zh": "一夜之间",
+            "en": "Overnight"
           },
           "text": {
             "zh": "大陆在夜里碎裂下沉，海水覆盖原来的土地。",
@@ -215,8 +241,8 @@
           "id": "mu-survival",
           "step": "survival",
           "title": {
-            "zh": "留在残存岛屿上的人",
-            "en": "People on the remaining islands"
+            "zh": "残岛上的幸存者",
+            "en": "Island survivors"
           },
           "text": {
             "zh": "少数人逃到露出水面的土地，却面临饥饿与匮乏。",
@@ -236,8 +262,8 @@
           "id": "mu-after",
           "step": "after",
           "title": {
-            "zh": "幸存未必就是新生",
-            "en": "Survival without renewal"
+            "zh": "消退的记忆",
+            "en": "Fading memories"
           },
           "text": {
             "zh": "结尾强调文明与记忆的衰退，没有转向繁荣重建。",
@@ -277,8 +303,8 @@
           "id": "atlantis-world",
           "step": "world",
           "title": {
-            "zh": "富有而强大的岛屿王国",
-            "en": "A wealthy island power"
+            "zh": "海上王国",
+            "en": "An island kingdom"
           },
           "text": {
             "zh": "波塞冬的后裔统治岛屿，城中有环形水道、宫殿与神庙；丰饶和强盛构成毁灭之前的背景。",
@@ -298,12 +324,12 @@
           "id": "atlantis-cause",
           "step": "cause",
           "title": {
-            "zh": "失去节制，等待裁决",
-            "en": "Restraint gives way to judgment"
+            "zh": "统治者的贪欲",
+            "en": "Greedy rulers"
           },
           "text": {
             "zh": "统治者渐趋贪婪，宙斯召集诸神，准备施以惩戒。文本在他将要发言时中断，未写出具体裁决。",
-            "en": "The rulers grow greedy. Zeus gathers the gods to impose correction; the text breaks off before his speech and does not specify the sentence."
+            "en": "The rulers grow greedy. Zeus gathers the gods to punish the rulers, but the text breaks off just as he is about to speak."
           },
           "status": "attested",
           "tags": [
@@ -319,8 +345,8 @@
           "id": "atlantis-loss",
           "step": "loss",
           "title": {
-            "zh": "地震、洪水与沉没",
-            "en": "Earthquakes, floods, submergence"
+            "zh": "一日一夜",
+            "en": "A day and night"
           },
           "text": {
             "zh": "《蒂迈欧篇》另述：亚特兰蒂斯战败之后，地震与洪水来临，岛屿在一日一夜间消失于海中。",
@@ -341,8 +367,8 @@
           "id": "atlantis-survival",
           "step": "survival",
           "title": {
-            "zh": "未交代岛民如何幸存",
-            "en": "Islanders’ survival is unstated"
+            "zh": "岛民下落不明",
+            "en": "Their fate is unknown"
           },
           "text": {
             "zh": "这两篇对话没有讲述亚特兰蒂斯居民乘船逃亡、建立新文明的过程；这里保留空白。",
@@ -360,12 +386,12 @@
           "id": "atlantis-after",
           "step": "after",
           "title": {
-            "zh": "消失的岛，被讲述的故事",
-            "en": "A vanished island, a transmitted story"
+            "zh": "祭司口中的旧事",
+            "en": "The priests’ tale"
           },
           "text": {
-            "zh": "对话以埃及祭司向梭伦讲述旧事作为传述框架。留下的是故事；文本没有安排岛屿重新兴起的结局。",
-            "en": "The dialogue frames the account as a story told to Solon by Egyptian priests. Remembrance remains; the island receives no rebuilding ending."
+            "zh": "埃及祭司向梭伦讲起亚特兰蒂斯的往事。故事流传了下来，岛屿却再也没有浮出水面。",
+            "en": "Egyptian priests tell Solon the story of Atlantis. The tale survives, but the island never rises again."
           },
           "status": "attested",
           "tags": [

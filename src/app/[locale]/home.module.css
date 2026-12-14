@@ -1,0 +1,57 @@
+.home {
+  width: min(91%, 90rem);
+  margin-inline: auto;
+  color: #29251d;
+  --red: #882e21;
+}
+.atlas:global(#atlas) {
+  scroll-margin-top: 4.5rem;
+}
+.opening {
+  text-align: center;
+  padding: clamp(1.25rem, 2.15vw, 2.15rem) 0 clamp(1.3rem, 2.1vw, 2rem);
+}
+.opening h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  font-size: clamp(3rem, 4.9vw, 5rem);
+  letter-spacing: -0.038em;
+  line-height: 1.02;
+  font-weight: 500;
+}
+.opening h1:lang(zh) {
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  letter-spacing: 0.06em;
+}
+.opening em {
+  color: var(--red);
+  font-family: "Baskerville", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 0.94em;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  height: clamp(30rem, 40vw, 39rem);
+}
+@media (max-width: 54rem) {
+  .atlas:global(#atlas) {
+    scroll-margin-top: 6rem;
+  }
+}
+@media (max-width: 620px) {
+  .home {
+    width: 92%;
+  }
+  .opening {
+    padding: 1.55rem 0 1.1rem;
+  }
+  .opening h1 {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+  }
+  .opening h1:lang(zh) {
+    font-size: 1.9rem;
+  }
+}

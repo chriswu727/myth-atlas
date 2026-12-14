@@ -13,6 +13,7 @@ import {
   toCardData,
 } from "@/lib/data";
 import { FOX_ENTRIES, FOX_HEADINGS } from "@/lib/editorial";
+import { galleryPlates } from "@/lib/image-provenance";
 import { atlasUrl } from "@/lib/navigation";
 import { eraLabels, isLocale, typeLabels } from "@/lib/i18n";
 import { LOCALES } from "@/lib/types";
@@ -57,7 +58,7 @@ export default async function EntryPage({
         <Suspense>
           <ReturnLink locale={locale} />
         </Suspense>
-        <Link href={`/${locale}/dex`}>{zh ? "图鉴" : "Collection"}</Link>
+        <Link href={`/${locale}/dex`}>{zh ? "档案馆" : "Library"}</Link>
         <span>/</span>
         <Link href={`/${locale}/tradition/${tradition.id}`}>
           {tradition.name[locale]}
@@ -86,8 +87,7 @@ export default async function EntryPage({
       <div className="entry-reading-layout">
         <EntryGallery
           name={entry.name[locale]}
-          archive={entry.image}
-          cover={entry.coverImage}
+          plates={galleryPlates(entry, locale)}
           locale={locale}
         />
         <article id="story" className="entry-story">

@@ -9,6 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const urls: MetadataRoute.Sitemap = [];
   for (const locale of LOCALES) {
     urls.push({
+      url: `${BASE}/${locale}/wheel`,
+      changeFrequency: "monthly",
+      priority: 1,
+    });
+    urls.push({
       url: `${BASE}/${locale}`,
       changeFrequency: "weekly",
       priority: 1,

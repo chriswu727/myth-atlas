@@ -1,0 +1,156 @@
+{
+  "id": "renewal",
+  "ages": [
+    { "title": { "zh": "烈火", "en": "Fire" }, "steps": ["ending"] },
+    { "title": { "zh": "洪水", "en": "Waters" }, "steps": ["waters"] },
+    { "title": { "zh": "大地升起", "en": "Ascent" }, "steps": ["return"] },
+    { "title": { "zh": "重生", "en": "Rebirth" }, "steps": ["restored"] }
+  ],
+  "steps": [
+    {
+      "id": "ending",
+      "title": { "zh": "天火", "en": "Fire" },
+      "question": { "zh": "天地将尽，太阳怎么了？", "en": "What happens to the sun?" },
+      "parallel": {
+        "zh": "在北欧和印度的故事里，世界都在烈火中走向尽头。抬头看，天上的太阳已经变了模样。",
+        "en": "Both the Norse poem and the Purāṇa picture a world on fire. Even the sun has changed."
+      }
+    },
+    {
+      "id": "waters",
+      "title": { "zh": "大水", "en": "Water" },
+      "question": { "zh": "大地是怎么被淹没的？", "en": "How does the land disappear?" },
+      "parallel": {
+        "zh": "两个故事里，烈火和洪水都出现在世界的尽头。北欧诗人只用半行诗，就写完了大地的沉没。",
+        "en": "In both accounts, fire and flood mark the end of the world. The Norse poet gives the drowning of the earth just half a line."
+      }
+    },
+    {
+      "id": "return",
+      "title": { "zh": "陆地重现", "en": "Land returns" },
+      "question": { "zh": "大地重现时，我们看见了什么？", "en": "What comes into view as the land rises?" },
+      "parallel": {
+        "zh": "大地再度浮出水面。北欧诗人的目光落在悬崖下，印度的故事却从海面之下讲起。",
+        "en": "In both stories, the earth rises from the water. The Norse poet looks to the cliffs, while the Purāṇa takes us beneath the waves."
+      }
+    },
+    {
+      "id": "restored",
+      "title": { "zh": "故物", "en": "Old traces" },
+      "question": { "zh": "新世界里，什么还和从前一样？", "en": "What looks familiar in the new world?" },
+      "parallel": {
+        "zh": "新生的大地上，仍有旧世界的痕迹。一处要在草丛里细找，另一处却横跨大地。",
+        "en": "The new earth still bears traces of the old. One lies in the grass; another stretches across the land."
+      }
+    }
+  ],
+  "tags": [
+    { "id": "fire", "label": { "zh": "天火", "en": "Fire in the heavens" } },
+    { "id": "drowned", "label": { "zh": "大地没入水中", "en": "Earth under water" } },
+    { "id": "rising", "label": { "zh": "大地从水下升起", "en": "Earth raised from the water" } },
+    { "id": "old", "label": { "zh": "旧世界重现", "en": "Traces of the old world" } }
+  ],
+  "sources": [
+    {
+      "id": "voluspa",
+      "title": { "zh": "《诗体埃达·女占卜者的预言》· Bellows 英译", "en": "Poetic Edda, Völuspá · translated by H. A. Bellows" },
+      "url": "https://sacred-texts.com/book/the-poetic-edda/voluspo"
+    },
+    {
+      "id": "dissolution",
+      "title": { "zh": "《毗湿奴往世书》第六卷第三章 · Wilson 英译", "en": "Viṣṇu Purāṇa VI.3 · translated by H. H. Wilson" },
+      "url": "https://sacred-texts.com/book/the-vishnu-purana/chapter-iii-6"
+    },
+    {
+      "id": "varaha",
+      "title": { "zh": "《毗湿奴往世书》第一卷第四章 · Wilson 英译", "en": "Viṣṇu Purāṇa I.4 · translated by H. H. Wilson" },
+      "url": "https://sacred-texts.com/book/the-vishnu-purana/chapter-iv"
+    }
+  ],
+  "stories": [
+    {
+      "id": "voluspa",
+      "tradition": "norse",
+      "name": { "zh": "北欧", "en": "Norse" },
+      "account": { "zh": "《女占卜者的预言》", "en": "Völuspá" },
+      "note": {
+        "zh": "依 Bellows 英译本分节。天火和陆沉同见于第 57 节，诗中两幅景象并列，没有交代先后。",
+        "en": "Stanza numbers follow Bellows. Fire and submergence share stanza 57; these are two images in a single scene, not successive disasters."
+      },
+      "color": "#882e21",
+      "entries": ["ragnarok"],
+      "events": [
+        {
+          "id": "voluspa-ending", "step": "ending", "status": "attested",
+          "title": { "zh": "太阳失色", "en": "A dark sun" },
+          "text": { "zh": "太阳变黑，炽热的星辰纷纷坠落。蒸汽翻涌，火焰直扑天穹。", "en": "The sun darkens and burning stars fall. Through the rising steam, flames leap up to the sky." },
+          "tags": ["fire"], "source": "voluspa",
+          "locator": { "zh": "第 57 节", "en": "Stanza 57" }
+        },
+        {
+          "id": "voluspa-waters", "step": "waters", "status": "attested",
+          "title": { "zh": "大地沉入海中", "en": "The earth sinks" },
+          "text": { "zh": "写天火的同一节里，诗人只用短短半行，就让整片大地沉入海中。", "en": "In the very stanza where fire climbs into the sky, the earth slips beneath the sea in half a line." },
+          "tags": ["drowned"], "source": "voluspa",
+          "locator": { "zh": "第 57 节", "en": "Stanza 57" }
+        },
+        {
+          "id": "voluspa-return", "step": "return", "status": "attested",
+          "title": { "zh": "崖下的鹰", "en": "An eagle fishing" },
+          "text": { "zh": "大地再度从波涛间升起，满目青绿。瀑布飞泻，鹰在悬崖下捕鱼。", "en": "The earth emerges green from the waves. Water spills over the cliffs again, and an eagle catches fish below." },
+          "tags": ["rising"], "source": "voluspa",
+          "locator": { "zh": "第 59 节", "en": "Stanza 59" }
+        },
+        {
+          "id": "voluspa-restored", "step": "restored", "status": "attested",
+          "title": { "zh": "草间的金棋盘", "en": "Gold in the grass" },
+          "text": { "zh": "诸神重聚，谈起往事。旧日的金棋盘重现草间，田野不播自长，巴德尔也回来了。", "en": "The gods gather and remember. Their old golden boards lie in the grass, the fields bear crops without sowing, and Baldr returns." },
+          "tags": ["old"], "source": "voluspa",
+          "locator": { "zh": "第 60–62 节", "en": "Stanzas 60–62" }
+        }
+      ]
+    },
+    {
+      "id": "purana",
+      "tradition": "hindu",
+      "name": { "zh": "印度", "en": "India" },
+      "account": { "zh": "《毗湿奴往世书》", "en": "Viṣṇu Purāṇa" },
+      "note": {
+        "zh": "第六卷写梵天一日终了时的消融，第一卷写本劫之初。这里按宇宙循环的次序合读两处，原书并非连写。",
+        "en": "Book VI describes dissolution at the end of a day of Brahmā. Book I describes the opening of the present cycle. We pair these passages by theme; they are not consecutive chapters."
+      },
+      "color": "#882e21",
+      "entries": ["vishnu"],
+      "events": [
+        {
+          "id": "purana-ending", "step": "ending", "status": "attested",
+          "title": { "zh": "七个太阳", "en": "Seven suns" },
+          "text": { "zh": "梵天的一日将尽。毗湿奴化身楼陀罗，借七道日光吸尽江海。七道光化成七个太阳，三界燃烧起来。", "en": "As Brahmā’s day ends, Vishnu in the form of Rudra draws up the seas through seven rays. Each becomes a sun. The three worlds catch fire." },
+          "tags": ["fire"], "source": "dissolution",
+          "locator": { "zh": "VI.3 · 第 631–632 页", "en": "VI.3 · pp. 631–632" }
+        },
+        {
+          "id": "purana-waters", "step": "waters", "status": "attested",
+          "title": { "zh": "百年大雨", "en": "A century of rain" },
+          "text": { "zh": "乌云形如城池和山岳。大雨浇熄烈火，连下百年，淹没大地，漫上天空。", "en": "Clouds the size of cities and mountains release torrents that put out the fires. A hundred years of rain cover the earth and flood the heavens." },
+          "tags": ["drowned"], "source": "dissolution",
+          "locator": { "zh": "VI.3 · 第 633 页", "en": "VI.3 · p. 633" }
+        },
+        {
+          "id": "purana-return", "step": "return", "status": "attested",
+          "title": { "zh": "野猪的獠牙", "en": "A boar’s tusks" },
+          "text": { "zh": "新的一劫开端，大地女神在水下呼救。毗湿奴化身野猪，以獠牙托起大地，安放在海面上，宛如一艘巨船。", "en": "At the opening of the present cycle the earth goddess calls for help. As a boar, Vishnu raises her on his tusks and sets the earth afloat like a great ship." },
+          "tags": ["rising"], "source": "varaha",
+          "locator": { "zh": "I.4 · 第 28–32 页", "en": "I.4 · pp. 28–32" }
+        },
+        {
+          "id": "purana-restored", "step": "restored", "status": "attested",
+          "title": { "zh": "重现的山脉", "en": "The mountains return" },
+          "text": { "zh": "神把大地铺平，重造毁于劫火的山脉。大地再度分作七洲，和从前一样。", "en": "The god levels the ground and makes anew the mountains lost in the destruction. Once more they divide the earth into seven great regions." },
+          "tags": ["old"], "source": "varaha",
+          "locator": { "zh": "I.4 · 第 32 页", "en": "I.4 · p. 32" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createEntrySearch, rankedEntries } from "@/lib/search";
 import EntryCard from "@/components/EntryCard";
@@ -37,6 +37,15 @@ export default function DexBrowser({
   const type = (sp.get("ty") ?? "") as EntryType | "";
   const era = (sp.get("e") ?? "") as Era | "";
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (window.location.hash === "#dex-search") search.current?.focus();
+  }, []);
+  useEffect(() => {
+    const input = search.current;
+    const current = new URLSearchParams(window.location.search).get("q") ?? "";
+    if (input && q === current && input.value !== q) input.value = q;
+  }, [q]);
   const deferredQ = useDeferredValue(q);
   function updateFilter(key: string, value: string) {
     const params = new URLSearchParams(window.location.search);
@@ -65,11 +74,27 @@ export default function DexBrowser({
     [traditions],
   );
   const hasFilter = Boolean(q || tid || type || era);
-  const activeFilterCount = [q, tid, type, era].filter(Boolean).length;
+  const activeFilterCount = [tid, type, era].filter(Boolean).length;
+  const returnTo = `/${locale}/dex${sp.size ? `?${sp}` : ""}`;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[15rem_1fr]">
-      <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div className="mb-5 border-t border-[var(--line-strong)] pt-3" role="search">
+          <label htmlFor="dex-search" className="block text-base font-semibold">
+            {locale === "zh" ? "搜索条目" : "Search the library"}
+          </label>
+          <input
+            ref={search}
+            id="dex-search"
+            type="search"
+            name="q"
+            defaultValue={q}
+            onChange={(event) => updateFilter("q", event.target.value)}
+            placeholder={dict.dex.search[locale]}
+            className="w-full scroll-mt-32 border-b border-[var(--line-strong)] bg-transparent py-2 text-base placeholder:text-vellum-dim focus:border-brass"
+          />
+        </div>
         <button
           type="button"
           className="filter-drawer-toggle"
@@ -77,15 +102,13 @@ export default function DexBrowser({
           aria-controls="dex-filter-panel"
           onClick={() => setFiltersOpen((current) => !current)}
         >
-          <span>{locale === "zh" ? "检索与筛选" : "Search & filters"}</span>
+          <span>{locale === "zh" ? "筛选" : "Filters"}</span>
           <span>
             {activeFilterCount > 0
               ? locale === "zh"
                 ? `${activeFilterCount} 项已启用`
                 : `${activeFilterCount} active`
-              : locale === "zh"
-                ? "启封"
-                : "Open"}
+              : null}
             <i aria-hidden="true">{filtersOpen ? "−" : "+"}</i>
           </span>
         </button>
@@ -94,20 +117,7 @@ export default function DexBrowser({
           id="dex-filter-panel"
           className={`filter-panel ${filtersOpen ? "is-mobile-open" : ""}`}
         >
-          <label htmlFor="dex-search" className="eyebrow block">
-            {locale === "zh" ? "搜索条目" : "Search the collection"}
-          </label>
-          <input
-            id="dex-search"
-            type="search"
-            name="q"
-            value={q}
-            onChange={(event) => updateFilter("q", event.target.value)}
-            placeholder={dict.dex.search[locale]}
-            className="mt-3 w-full border-b border-[var(--line-strong)] bg-transparent py-2 text-base placeholder:text-vellum-faint focus:border-brass focus:outline-none"
-          />
-
-          <div className="mt-8">
+          <div>
             <label htmlFor="tradition-filter" className="catalog-no block">
               {dict.dex.tradition[locale]}
             </label>
@@ -134,6 +144,7 @@ export default function DexBrowser({
                 type="button"
                 className="filter-chip"
                 data-active={type === ""}
+                aria-pressed={type === ""}
                 onClick={() => updateFilter("ty", "")}
               >
                 {dict.dex.all[locale]}
@@ -144,6 +155,7 @@ export default function DexBrowser({
                   type="button"
                   className="filter-chip"
                   data-active={type === ty}
+                  aria-pressed={type === ty}
                   onClick={() => updateFilter("ty", ty)}
                 >
                   {typeLabels[ty][locale]}
@@ -159,6 +171,7 @@ export default function DexBrowser({
                 type="button"
                 className="filter-chip"
                 data-active={era === ""}
+                aria-pressed={era === ""}
                 onClick={() => updateFilter("e", "")}
               >
                 {dict.dex.all[locale]}
@@ -169,6 +182,7 @@ export default function DexBrowser({
                   type="button"
                   className="filter-chip"
                   data-active={era === er}
+                  aria-pressed={era === er}
                   onClick={() => updateFilter("e", er)}
                 >
                   {eraLabels[er][locale]}
@@ -176,37 +190,42 @@ export default function DexBrowser({
               ))}
             </div>
           </div>
-          {hasFilter && (
+          <div className="lg:hidden">
             <button
               type="button"
-              onClick={() => {
-                window.history.replaceState(null, "", window.location.pathname);
-              }}
-              className="button-secondary mt-8 w-full"
+              onClick={() => setFiltersOpen(false)}
+              className="button-primary mt-4 w-full"
             >
-              {dict.dex.clear[locale]}
+              {locale === "zh"
+                ? `查看 ${visible.length} 个条目`
+                : `View results (${visible.length})`}
             </button>
-          )}
+          </div>
+        </aside>
+        {hasFilter && (
           <button
             type="button"
-            onClick={() => setFiltersOpen(false)}
-            className="button-primary mt-4 w-full lg:hidden"
+            onClick={() => {
+              if (search.current) search.current.value = "";
+              window.history.replaceState(null, "", window.location.pathname);
+            }}
+            className="mt-4 cursor-pointer text-base text-brass underline underline-offset-4"
           >
-            {locale === "zh"
-              ? `查看 ${visible.length} 则异闻`
-              : `View ${visible.length} records`}
+            {dict.dex.clear[locale]}
           </button>
-        </aside>
+        )}
       </div>
 
-      <section>
+      <section className="min-w-0">
         <div className="flex items-end justify-between border-t border-[var(--line-strong)] pt-2">
           <p className="catalog-no">
             {locale === "zh" ? "检索结果" : "Results"}
           </p>
-          <p className="font-[family-name:var(--font-display-stack)] text-3xl">
+          <p role="status" className="font-[family-name:var(--font-display-stack)] text-3xl">
             {visible.length}{" "}
-            <span className="catalog-no">{dict.dex.results[locale]}</span>
+            <span className="catalog-no">
+              {locale === "en" && visible.length === 1 ? "entry" : dict.dex.results[locale]}
+            </span>
           </p>
         </div>
 
@@ -220,7 +239,7 @@ export default function DexBrowser({
               const tradition = traditionById.get(entry.tradition);
               return (
                 <EntryCard
-                  returnTo={`/${locale}/dex${sp.size ? `?${sp}` : ""}`}
+                  returnTo={returnTo}
                   key={entry.id}
                   entry={entry}
                   tradition={{
