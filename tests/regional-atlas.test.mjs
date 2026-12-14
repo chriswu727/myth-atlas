@@ -30,6 +30,17 @@ const sites = [
 const worldMap = decode(world);
 const fit = { x: 0, y: 0, k: 1 };
 
+test("the regional map ships its river geometry before prebuild", () => {
+  const rivers = JSON.parse(
+    readFileSync(new URL("../public/map/rivers.json", import.meta.url), "utf8"),
+  );
+  assert.equal(rivers.type, "FeatureCollection");
+  for (const name of ["Yangtze", "Yellow"]) {
+    const river = rivers.features.find((f) => f.properties.name === name);
+    assert.ok(river?.geometry.coordinates.length, name);
+  }
+});
+
 test("the overview preserves individual dots and only withholds crowded labels", () => {
   for (const [w, h] of [
     [276, 318],
