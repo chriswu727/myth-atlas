@@ -29,6 +29,7 @@ export default function EntryCard({
     <Link
       href={`/${locale}/entry/${entry.id}${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`}
       className="card-link group"
+      prefetch={false}
     >
       <article className="content-auto">
         <div className="entry-card-figure aspect-[3/4]">
@@ -56,7 +57,7 @@ export default function EntryCard({
           </span>
           {entry.image?.kind === "reconstruction" ? (
             <span className="entry-card-edition">
-              {locale === "zh" ? "今世复原" : "RESTORED LIKENESS"}
+              {locale === "zh" ? "当代插画" : "Illustration"}
             </span>
           ) : null}
         </div>

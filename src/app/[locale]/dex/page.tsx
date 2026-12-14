@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: dict.dex.title[locale] };
+  return { title: dict.nav.dex[locale] };
 }
 
 export default async function DexPage({
@@ -24,8 +24,10 @@ export default async function DexPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
+  const zh = locale === "zh";
   const entries = getAllCardData(locale);
-  const traditions: DexTradition[] = getTraditions()
+  const collections = getTraditions();
+  const traditions: DexTradition[] = collections
     .filter((t) => t.entryCount > 0)
     .map((t) => ({
       id: t.id,
@@ -35,40 +37,75 @@ export default async function DexPage({
       count: t.entryCount,
     }));
 
+  const paths = [
+    ["cosmogony", zh ? "创世神话" : "Creation stories"],
+    ["compare?topic=flood", zh ? "大洪水" : "The great flood"],
+    ["compare?topic=renewal", zh ? "世界重生" : "Worlds reborn"],
+    ["compare/sunken-worlds", zh ? "沉没的世界" : "Sunken worlds"],
+    ["themes/foxes", zh ? "东亚狐传说" : "Foxes of East Asia"],
+    ["earth", zh ? "地球往事" : "Earth history"],
+  ];
+
   return (
-    <div className="site-shell pt-12">
-      <header className="grid gap-6 border-b border-[var(--line-strong)] pb-10 sm:grid-cols-[1fr_auto] sm:items-end">
-        <div>
-          <p className="eyebrow">
-            {entries.length}{" "}
-            {locale === "zh"
-              ? "则神名与异闻，仍待后人续录"
-              : "OLD NAMES & STRANGE TALES · THE CODEX REMAINS OPEN"}
-          </p>
-          <h1 className="mt-3 text-6xl leading-none sm:text-8xl">
-            {dict.dex.title[locale]}
-          </h1>
-        </div>
-        <p className="max-w-sm text-vellum-dim sm:text-right">
-          {locale === "zh"
-            ? "循神话谱系、传诵纪元与显现之形翻阅群卷；若已知其真名，亦可直接将它唤来。"
-            : "Read by mythic lineage, remembered age, or manifested form—or inscribe a true name and call it forth."}
-        </p>
+    <div className="site-shell pt-6 sm:pt-10">
+      <header className="mb-5 flow-root sm:mb-8">
+        <h1 className="float-left text-5xl leading-none sm:text-7xl">
+          {dict.nav.dex[locale]}
+        </h1>
+        <details className="group">
+          <summary className="ml-auto flex min-h-12 w-fit cursor-pointer items-center gap-2 text-lg text-brass hover:underline sm:min-h-18 [&::-webkit-details-marker]:hidden">
+            {zh ? "馆藏目录" : "Collections"}
+            <span aria-hidden="true" className="text-2xl group-open:hidden">
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="hidden text-2xl group-open:inline"
+            >
+              −
+            </span>
+          </summary>
+          <nav
+            className="clear-both mt-5 border-t border-[var(--line)] pt-5"
+            aria-label={zh ? "馆藏目录" : "Collections"}
+          >
+            <h2 className="catalog-no">{zh ? "专题阅读" : "Reading paths"}</h2>
+            <div className="mt-2 mb-6 flex flex-wrap gap-x-6 gap-y-2 text-brass">
+              {paths.map(([path, name]) => (
+                <Link
+                  key={path}
+                  href={`/${locale}/${path}`}
+                  prefetch={false}
+                  className="hover:underline"
+                >
+                  {name}
+                </Link>
+              ))}
+            </div>
+            <h2 className="catalog-no">
+              {zh ? "神话体系与典籍" : "Traditions and texts"}
+            </h2>
+            <div className="mt-2 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {collections.map((collection) => (
+                <Link
+                  key={collection.id}
+                  href={`/${locale}/tradition/${collection.id}`}
+                  prefetch={false}
+                  className="flex items-baseline justify-between gap-2 border-b border-[var(--line)] py-2 leading-snug hover:text-brass"
+                >
+                  {collection.name[locale]}
+                  <small className="text-vellum-dim">
+                    {collection.entryCount}
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </nav>
+        </details>
       </header>
-      <Link className="dex-trail-link" href={`/${locale}/themes/foxes`}>
-        {locale === "zh"
-          ? "不知道从哪里读起？从东亚狐传说开始"
-          : "Looking for a starting point? Follow the foxes of East Asia"}
-      </Link>
-      <div className="pt-10">
-        <Suspense fallback={null}>
-          <DexBrowser
-            entries={entries}
-            traditions={traditions}
-            locale={locale}
-          />
-        </Suspense>
-      </div>
+      <Suspense fallback={null}>
+        <DexBrowser entries={entries} traditions={traditions} locale={locale} />
+      </Suspense>
     </div>
   );
 }

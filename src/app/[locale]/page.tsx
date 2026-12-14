@@ -1,38 +1,67 @@
 import { Suspense } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import WorldMap, {
   type MapPin,
   type MapTradition,
   type MapPreview,
 } from "@/components/WorldMap";
-import EntryCard from "@/components/EntryCard";
+import styles from "./home.module.css";
 import {
-  getAllCardData,
   getCosmogonies,
   getDisplayImage,
   getEntries,
-  getEntry,
   getTraditions,
 } from "@/lib/data";
-import { categoryLabels, isLocale } from "@/lib/i18n";
-import type { Category, Entry } from "@/lib/types";
+import { isLocale } from "@/lib/i18n";
+import type { Entry } from "@/lib/types";
 
 const PICKS: Record<string, string[]> = {
+  chinese: ["nuwa", "da-yu", "kunlun", "xiwangmu", "fuxi"],
   shanhaijing: ["jiu-wei-hu", "jing-wei", "dijiang"],
   greek: ["zeus", "prometheus", "persephone"],
-  norse: ["yggdrasil", "odin", "fenrir"],
+  norse: ["odin", "yggdrasil", "ragnarok", "thor"],
+  hindu: ["vishnu", "shiva", "ganesha"],
   japanese: ["tamamo-no-mae", "amaterasu", "susanoo"],
   korean: ["kumiho", "dangun", "dokkaebi"],
 };
-const CATEGORIES: Category[] = [
-  "pantheon",
-  "classic",
-  "modern-myth",
-  "urban",
-  "lostland",
-];
+const EXCERPTS: Record<string, Entry["summary"]> = {
+  nuwa: {
+    en: "At first, Nüwa shaped each person by hand from yellow clay. When the work grew too slow, she dipped a cord in the mud and gave it a flick. Each drop became a person.",
+    zh: "天地初开，女娲用黄土一个个捏出人来。眼看忙不过来，她把一根绳子浸进泥浆，扬手一甩。溅落在地上的泥点，也都变成了人。",
+  },
+  "da-yu": {
+    en: "For nine years, Yu’s father tried to hold back the flood with dams. Yu took a different path. He cut channels through the mountains to give the water a way to the sea.",
+    zh: "父亲鲧筑堤堵水，九年未成。禹接过治水的重任，换了个办法。他沿山开道，疏通河流，让洪水有路可走，一直流到海里。",
+  },
+  kunlun: {
+    en: "The Huainanzi describes a staircase to heaven. Climb twice the height of Kunlun and you reach a mountain where no one dies. Climb higher still and you become a spirit.",
+    zh: "《淮南子》把昆仑写成一架通天的阶梯。从昆仑之丘再登一倍，是能让人长生的凉风之山；再上一倍，到了悬圃，凡人便有了神通。",
+  },
+  xiwangmu: {
+    en: "In one early account she has a tiger’s teeth and a leopard’s tail. In another, a king travels west to meet her. Over a feast at the Jade Pool, they trade poems.",
+    zh: "《山海经》里的西王母长着虎齿豹尾，由三只青鸟为她取食。到了《穆天子传》里，她与远道而来的周穆王在瑶池宴饮，赋诗相答，约定再会。",
+  },
+  fuxi: {
+    en: "On carved stones from the Han dynasty, Fuxi and Nüwa have human faces and intertwined serpent tails. He holds a carpenter’s square. She holds a compass.",
+    zh: "汉代画像石上的伏羲与女娲都长着人的面孔，身下两条蛇尾相互缠绕。伏羲手里拿着矩尺，女娲手里握着圆规。",
+  },
+  chiyou: {
+    en: "In an old game named for Chiyou, villagers put on ox horns and butted heads in pairs. The horns recall the fierce appearance of the legendary leader of the Nine Li.",
+    zh: "任昉《述异记》里，冀州的百姓把牛角戴在头上，两两相抵。这种游戏叫作「蚩尤戏」，模仿的是传说中头生牛角的九黎首领。",
+  },
+  huangdi: {
+    en: "At Zhuolu, Chiyou summoned a fog so thick that the Yellow Emperor lost his way. The emperor built a chariot that always pointed south.",
+    zh: "涿鹿之战，蚩尤兴起大雾，黄帝一方辨不清方向。传说黄帝造出了一辆指南车，无论车身怎样转动，车上的指针都指向南方。",
+  },
+  yandi: {
+    en: "Which plants were safe to eat? The Divine Farmer tasted them himself. In the telling of the Huainanzi, he encountered seventy poisons in a single day.",
+    zh: "哪些草木可以入口？神农决定亲自尝一尝。《淮南子》说，他尝遍草木，试过泉水的甘苦，单是一天就遇见了七十种毒物。",
+  },
+  zhurong: {
+    en: "In the Classic of Mountains and Seas, Zhurong rides two dragons. In one of its accounts the fire god has a son, Gonggong, who rules the waters.",
+    zh: "《山海经》里，祝融长着人的面孔、兽的身躯，乘两条龙而行。书中另一篇还说，这位火神有个儿子，正是水神共工。",
+  },
+};
 
 export default async function Home({
   params,
@@ -47,8 +76,10 @@ export default async function Home({
   const stories = new Set(getCosmogonies().map((story) => story.tradition));
   const preview = (entry: Entry): MapPreview => ({
     id: entry.id,
+    traditionId: entry.tradition,
     label: entry.name[locale],
-    summary: entry.summary[locale],
+    title: entry.title[locale],
+    summary: (EXCERPTS[entry.id] ?? entry.summary)[locale],
     image: getDisplayImage(entry)?.file ?? null,
   });
   const mapTraditions: MapTradition[] = traditions.map((tradition) => {
@@ -59,201 +90,60 @@ export default async function Home({
     const featured = [
       ...preferred,
       ...list.filter((entry) => !preferred.includes(entry)),
-    ].slice(0, 3);
+    ].slice(0, Math.max(3, preferred.length));
     return {
       id: tradition.id,
       label: tradition.shortName[locale],
+      name: tradition.name[locale],
       region: tradition.region[locale],
-      color: tradition.color,
-      anchor: tradition.anchor,
       countries: tradition.countries,
+      anchor: tradition.category === "pantheon" ? tradition.anchor : null,
       entryCount: tradition.entryCount,
-      featured: featured.map(preview),
+      featured: featured.map((entry) => entry.id),
       hasCosmogony: stories.has(tradition.id),
     };
   });
+  const featuredIds = new Set(mapTraditions.flatMap((t) => t.featured));
   const mapPins: MapPin[] = entries
-    .filter((entry) => entry.geo)
+    .filter((entry) => entry.geo || featuredIds.has(entry.id))
     .map((entry) => ({
       ...preview(entry),
-      lat: entry.geo!.lat,
-      lon: entry.geo!.lon,
-      color: traditions.find((t) => t.id === entry.tradition)!.color,
-      traditionId: entry.tradition,
+      place: entry.geo && {
+        lat: entry.geo.lat,
+        lon: entry.geo.lon,
+        label: entry.geo.label?.[locale],
+      },
     }));
-  const fox = getEntry("jiu-wei-hu")!;
-  const heroImage = getDisplayImage(fox)!;
-  const cards = getAllCardData(locale);
-  const curated = ["raven", "yggdrasil", "amaterasu", "quetzalcoatl"].flatMap(
-    (id) => cards.find((card) => card.id === id) ?? [],
-  );
 
   return (
-    <div className="site-shell journey-home">
-      <section className="journey-hero">
-        <div className="journey-hero-copy">
-          <p className="eyebrow">
-            MYTH ATLAS ·{" "}
-            {zh
-              ? "一部可以探索的世界神话图鉴"
-              : "A FIELD GUIDE TO THE MYTHIC WORLD"}
-          </p>
-          <h1>寰宇神話誌</h1>
-          <p className="journey-hero-line">
-            {zh ? "山海之间，\n诸神仍有回声。" : "Old worlds.\nLiving stories."}
-          </p>
-          <p>
-            {zh
-              ? "把不同地方的神话放在一起，沿着创世、灾难与新生，发现故事之间的呼应。"
-              : "Read myths from different places together. Follow creation, catastrophe and renewal to discover echoes between stories."}
-          </p>
-          <div className="journey-actions">
-            <Link className="button-primary" href={`/${locale}/compare`}>
-              {zh ? "比较神话的过程" : "Compare the stories"}
-            </Link>
-            <a className="button-secondary" href="#atlas">
-              {zh ? "开始探索地图" : "Explore the atlas"}
-            </a>
-          </div>
-          <p className="journey-inventory">
-            {entries.length} {zh ? "个双语条目" : "bilingual records"}
-            <span />
-            {traditions.length} {zh ? "个体系" : "traditions"}
-            <span />
-            {stories.size} {zh ? "组创世叙事" : "origin collections"}
-          </p>
-        </div>
-        <Link className="journey-hero-plate" href={`/${locale}/themes/foxes`}>
-          <Image
-            src={heroImage.file}
-            alt={
-              zh
-                ? "九尾狐的当代复原图"
-                : "Contemporary interpretation of the nine-tailed fox"
-            }
-            fill
-            preload
-            sizes="(max-width: 760px) 100vw, 45vw"
-          />
-          <span className="journey-plate-caption">
-            <span className="eyebrow">
-              01 / {zh ? "专题阅读" : "READING TRAIL"}
-            </span>
-            <strong>{zh ? "一只狐，几种命运" : "One fox. Many lives."}</strong>
-            <span>
-              {zh
-                ? "从青丘山的异兽，读到东亚的狐传说"
-                : "From Mount Qingqiu to the fox tales of East Asia"}
-            </span>
-            <small>
-              {zh ? "封面：当代视觉演绎" : "Cover: contemporary interpretation"}
-            </small>
-          </span>
-        </Link>
-      </section>
-
-      <section id="atlas" className="journey-atlas">
-        <div className="journey-section-heading">
-          <div>
-            <p className="eyebrow">01 / ATLAS</p>
-            <h2>{zh ? "故事，从哪里开始？" : "Where does a story begin?"}</h2>
-          </div>
-          <p>
-            {zh
-              ? "选择一个体系，先看几则故事，再走进它的世界。"
-              : "Choose a tradition, preview a few stories, and find your way in."}
-          </p>
-        </div>
+    <div className={styles.home}>
+      <section id="atlas" className={styles.atlas}>
         <Suspense
           fallback={
-            <div className="atlas-loading">
+            <div className={styles.loading}>
               {zh ? "正在展开地图…" : "Opening the atlas…"}
             </div>
           }
         >
-          <WorldMap traditions={mapTraditions} pins={mapPins} locale={locale} />
+          <WorldMap
+            traditions={mapTraditions}
+            pins={mapPins}
+            locale={locale}
+            entryIds={entries.map((e) => e.id)}
+          >
+            <div className={styles.opening}>
+              <h1 tabIndex={-1}>
+                {zh ? (
+                  "神话里的世界"
+                ) : (
+                  <>
+                    The world in <em>myth</em>
+                  </>
+                )}
+              </h1>
+            </div>
+          </WorldMap>
         </Suspense>
-        <p className="atlas-earth-link">
-          <Link href={`/${locale}/compare/sunken-worlds`}>
-            {zh
-              ? "陆地沉没之后：并读姆大陆与亚特兰蒂斯 →"
-              : "After the land sinks: read Mu alongside Atlantis →"}
-          </Link>
-        </p>
-      </section>
-
-      <section className="journey-trails">
-        <Link href={`/${locale}/themes/foxes`}>
-          <p className="eyebrow">
-            02 / {zh ? "沿着一个母题读" : "FOLLOW A MOTIF"}
-          </p>
-          <h2>{zh ? "东亚狐传说" : "Foxes of East Asia"}</h2>
-          <p>
-            {zh
-              ? "山中异兽、宫廷妖狐、家中的陌生人。并读三个传统，留意它们的差异。"
-              : "A mountain creature, a courtly apparition, a stranger within a family. Read three traditions side by side."}
-          </p>
-          <span>{zh ? "打开专题" : "Open the reading trail"}</span>
-        </Link>
-        <Link href={`/${locale}/compare`}>
-          <p className="eyebrow">
-            03 / {zh ? "比较一个过程" : "COMPARE A SEQUENCE"}
-          </p>
-          <h2>{zh ? "洪水之后，世界如何继续？" : "What follows the flood?"}</h2>
-          <p>
-            {zh
-              ? "舟船、山地、放鸟与重建。把四则叙事沿着同一组问题展开，看看它们在哪里相遇，又在哪里分开。"
-              : "Vessels, mountains, birds and renewal. Align four accounts around shared questions and discover where their paths diverge."}
-          </p>
-          <span>{zh ? "阅读与比较" : "Read and compare"}</span>
-        </Link>
-      </section>
-
-      <section className="journey-collection">
-        <div className="journey-section-heading">
-          <div>
-            <p className="eyebrow">04 / COLLECTION</p>
-            <h2>{zh ? "翻开另一页" : "Turn another leaf"}</h2>
-          </div>
-          <Link className="button-secondary" href={`/${locale}/dex`}>
-            {zh ? "搜索全部条目" : "Search all records"}
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-          {curated.map((card) => {
-            const t = traditions.find((t) => t.id === card.tradition)!;
-            return (
-              <EntryCard
-                key={card.id}
-                entry={card}
-                tradition={{ shortName: t.shortName[locale], color: t.color }}
-                locale={locale}
-              />
-            );
-          })}
-        </div>
-        <details className="all-traditions">
-          <summary>
-            {zh
-              ? `按体系浏览全部 ${traditions.length} 个收藏`
-              : `Browse all ${traditions.length} traditions`}
-          </summary>
-          <div className="tradition-directory">
-            {CATEGORIES.map((category) => (
-              <section key={category}>
-                <h3>{categoryLabels[category][locale]}</h3>
-                {traditions
-                  .filter((t) => t.category === category)
-                  .map((t) => (
-                    <Link key={t.id} href={`/${locale}/tradition/${t.id}`}>
-                      <span>{t.name[locale]}</span>
-                      <small>{t.entryCount}</small>
-                    </Link>
-                  ))}
-              </section>
-            ))}
-          </div>
-        </details>
       </section>
     </div>
   );

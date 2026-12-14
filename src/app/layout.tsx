@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant, EB_Garamond, IBM_Plex_Mono, Noto_Serif_SC } from "next/font/google";
+import { dict, SITE_TITLE } from "@/lib/i18n";
 import "./globals.css";
 import "./journeys.css";
 
@@ -29,19 +30,18 @@ const cjk = Noto_Serif_SC({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://myth-atlas.vercel.app"),
-  title: "寰宇神话志 · Myth Atlas",
-  description:
-    "从残卷、神庙与口传深处醒来的寰宇神话志：诸神、异兽、创世与仍在暗处流传的旧梦。",
+  title: SITE_TITLE.en,
+  description: dict.tagline.en,
   openGraph: {
     type: "website",
-    title: "寰宇神话志 · Myth Atlas",
-    description: "诸神沉默之后，仍有群星、残卷与夜行者记得世界曾如何诞生。",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "寰宇神话志 · Myth Atlas" }],
+    title: SITE_TITLE.en,
+    description: dict.tagline.en,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_TITLE.en }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "寰宇神话志 · Myth Atlas",
-    description: "诸神、异兽、创世与仍在暗处流传的旧梦",
+    title: SITE_TITLE.en,
+    description: dict.tagline.en,
     images: ["/og.png"],
   },
 };

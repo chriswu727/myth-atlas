@@ -2,52 +2,41 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import type { EntryImage, EntryCoverImage, Locale } from "@/lib/types";
+import type { galleryPlates } from "@/lib/image-provenance";
+import type { Locale } from "@/lib/types";
 
 export default function EntryGallery({
   name,
-  archive,
-  cover,
+  plates,
   locale,
 }: {
   name: string;
-  archive?: EntryImage | null;
-  cover?: EntryCoverImage | null;
+  plates: ReturnType<typeof galleryPlates>;
   locale: Locale;
 }) {
   const zh = locale === "zh";
-  const [selected, setSelected] = useState(cover ? "cover" : "archive");
+  const [selected, setSelected] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const image = selected === "cover" ? cover : archive;
+  const image = plates[selected];
   if (!image) return null;
-  const isOriginal =
-    selected === "cover" || /original|原创/i.test(image.license);
-  const label = isOriginal
-    ? zh
-      ? "当代演绎"
-      : "Contemporary interpretation"
-    : zh
-      ? "馆藏与资料图"
-      : "Archive image";
+  const { label } = image;
   return (
     <div className="reading-gallery">
-      {cover && archive && (
+      {plates.length > 1 && (
         <div
           className="gallery-choices"
+          role="group"
           aria-label={zh ? "选择图版" : "Choose a plate"}
         >
-          <button
-            aria-pressed={selected === "cover"}
-            onClick={() => setSelected("cover")}
-          >
-            {zh ? "当代演绎" : "Interpretation"}
-          </button>
-          <button
-            aria-pressed={selected === "archive"}
-            onClick={() => setSelected("archive")}
-          >
-            {zh ? "原始图版" : "Archive plate"}
-          </button>
+          {plates.map((plate, index) => (
+            <button
+              key={plate.file}
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+            >
+              {plate.choice}
+            </button>
+          ))}
         </div>
       )}
       <figure>
@@ -66,21 +55,17 @@ export default function EntryGallery({
           />
           <span>{zh ? "放大查看" : "Enlarge image"}</span>
         </button>
-        <figcaption>
+        <figcaption aria-live="polite">
           <strong>{label}</strong>
-          {isOriginal && (
+          {image.editorial && (
             <p>
               {zh
-                ? "据文本创作的视觉演绎，不作为古代形貌的证据。"
-                : "A visual interpretation of the text, not evidence of an ancient likeness."}
+                ? "据故事创作的当代演绎，并非史料。"
+                : "A contemporary interpretation of the story, not a historical record."}
             </p>
           )}
-          <p>
-            {image.artist}
-            {image.artist ? " · " : ""}
-            {image.license}
-          </p>
-          {"sourceUrl" in image && (
+          <p>{image.credit}</p>
+          {image.sourceUrl && (
             <a href={image.sourceUrl} target="_blank" rel="noreferrer">
               {zh ? "查看图片来源" : "View image source"}
             </a>
@@ -103,7 +88,7 @@ export default function EntryGallery({
           sizes="90vw"
         />
         <p>
-          {label} · {image.artist} · {image.license}
+          {label} · {image.credit}
         </p>
       </dialog>
     </div>

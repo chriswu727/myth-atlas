@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <div className="site-shell pt-12">
       <header className="grid gap-8 border-b border-[var(--line-strong)] pb-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <div>
-          <p className="eyebrow">{locale === "zh" ? "群卷如何被寻回，诸像从何处借光" : "HOW THE LEAVES WERE FOUND · WHENCE THE PLATES BORROW LIGHT"}</p>
+          <p className="eyebrow">{dict.footer.rights[locale]}</p>
           <h1 className="mt-4 text-7xl leading-none sm:text-9xl">{dict.about.title[locale]}</h1>
         </div>
         <div className="reading-rule prose-myth text-lg leading-[1.9] text-vellum-dim">

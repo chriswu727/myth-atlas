@@ -197,7 +197,7 @@ export default async function FoxTrail({
           className="button-secondary"
           href={`/${locale}/dex?q=${encodeURIComponent(zh ? "狐" : "fox")}`}
         >
-          {zh ? "在图鉴里继续寻找狐" : "Find more foxes in the collection"}
+          {zh ? "在档案馆里继续寻找狐" : "Find more foxes in the library"}
         </Link>
       </section>
     </div>

@@ -1,0 +1,327 @@
+{
+  "jaguar": {
+    "question": {
+      "en": "Who lived here before us?",
+      "zh": "在我们之前，谁住在这里？"
+    },
+    "rows": [
+      {
+        "name": {
+          "en": "Nahua",
+          "zh": "纳瓦"
+        },
+        "title": {
+          "en": "The first people",
+          "zh": "最早的人们"
+        },
+        "text": {
+          "en": "The first people lived under the Jaguar Sun for 676 years before the last of them fell to the jaguars.",
+          "zh": "第一代人在这片土地上生活了六百七十六年，直到最后一人也葬身豹口。"
+        },
+        "source": {
+          "en": "Legend of the Suns (1558) · p. 119",
+          "zh": "《诸太阳传说》（1558 年）第 119 页"
+        },
+        "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+      },
+      {
+        "name": {
+          "en": "K’iche’ Maya",
+          "zh": "基切玛雅"
+        },
+        "title": {
+          "en": "People of wood",
+          "zh": "木人"
+        },
+        "text": {
+          "en": "The wooden people spoke and had children, but they couldn’t remember who had carved them.",
+          "zh": "木人会说话，也生儿育女，却不记得是谁雕出了他们。"
+        },
+        "source": {
+          "en": "Popol Vuh · tr. Allen J. Christenson, p. 70",
+          "zh": "《波波尔·乌》克里斯滕森译本，第 70 页"
+        },
+        "url": "https://www.mesoweb.com/publications/Christenson/PopolVuh.pdf#page=70"
+      },
+      {
+        "name": {
+          "en": "Greek",
+          "zh": "希腊"
+        },
+        "title": {
+          "en": "The golden race",
+          "zh": "黄金一代"
+        },
+        "text": {
+          "en": "In the days of Cronus, the golden people never felt the weight of age in their limbs.",
+          "zh": "克洛诺斯在位时，黄金一代的人从不衰老，手脚始终强健有力。"
+        },
+        "source": {
+          "en": "Hesiod · Works and Days, 109–120",
+          "zh": "赫西俄德《工作与时日》109–120 行"
+        },
+        "url": "https://www.theoi.com/Text/HesiodWorksDays.html"
+      }
+    ]
+  },
+  "wind": {
+    "question": {
+      "en": "How does a human become an animal?",
+      "zh": "人是怎么变成动物的？"
+    },
+    "rows": [
+      {
+        "name": {
+          "en": "Nahua",
+          "zh": "纳瓦"
+        },
+        "title": {
+          "en": "A gust of wind",
+          "zh": "一阵狂风"
+        },
+        "text": {
+          "en": "The wind that carried away the houses and trees swept up the people too, turning them into monkeys.",
+          "zh": "狂风卷走房屋和树木，也把人卷到空中，变成了猴子。"
+        },
+        "source": {
+          "en": "Legend of the Suns (1558) · p. 119",
+          "zh": "《诸太阳传说》（1558 年）第 119 页"
+        },
+        "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+      },
+      {
+        "name": {
+          "en": "Greek",
+          "zh": "希腊"
+        },
+        "title": {
+          "en": "Circe’s wand",
+          "zh": "喀耳刻的魔杖"
+        },
+        "text": {
+          "en": "With a stroke of her wand, Circe turned the sailors into pigs, yet they still remembered everything.",
+          "zh": "喀耳刻挥了一下魔杖，水手们就变成了猪，却还记得做人的一切。"
+        },
+        "source": {
+          "en": "Homer · Odyssey, X.233–243",
+          "zh": "荷马《奥德赛》第十卷 233–243 行"
+        },
+        "url": "https://classics.mit.edu/Homer/odyssey.10.x.html"
+      },
+      {
+        "name": {
+          "en": "Roman",
+          "zh": "罗马"
+        },
+        "title": {
+          "en": "A king’s cruelty",
+          "zh": "国王的残暴"
+        },
+        "text": {
+          "en": "After serving human flesh to Jupiter, King Lycaon became a wolf with the same fierce eyes.",
+          "zh": "国王吕卡翁把人肉端给朱庇特，随后化作一头狼，眼神依旧凶狠。"
+        },
+        "source": {
+          "en": "Ovid · Metamorphoses, I.199–243",
+          "zh": "奥维德《变形记》第一卷 199–243 行"
+        },
+        "url": "https://www.poetryintranslation.com/PITBR/Latin/Metamorph.php"
+      }
+    ]
+  },
+  "rain": {
+    "question": {
+      "en": "What kept people alive?",
+      "zh": "人们靠什么为生？"
+    },
+    "rows": [
+      {
+        "name": {
+          "en": "Nahua",
+          "zh": "纳瓦"
+        },
+        "title": {
+          "en": "Seven Flint",
+          "zh": "七燧石"
+        },
+        "text": {
+          "en": "The story names the food of the Rain Sun after a date in the calendar: Seven Flint.",
+          "zh": "传说用历法中的「七燧石」来称呼雨之纪人们的食物。"
+        },
+        "source": {
+          "en": "Legend of the Suns (1558) · p. 119",
+          "zh": "《诸太阳传说》（1558 年）第 119 页"
+        },
+        "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=2"
+      },
+      {
+        "name": {
+          "en": "Hebrew Bible",
+          "zh": "希伯来圣经"
+        },
+        "title": {
+          "en": "Fruit from Eden",
+          "zh": "伊甸园的果实"
+        },
+        "text": {
+          "en": "In Eden, God let the man eat from every tree except the one that gave knowledge of good and evil.",
+          "zh": "在伊甸园里，上帝准许人吃遍园中树上的果实，唯独分辨善恶树上的不能吃。"
+        },
+        "source": {
+          "en": "Genesis · 2:15–17",
+          "zh": "《创世记》2:15–17"
+        },
+        "url": "https://bible.usccb.org/bible/genesis/2"
+      },
+      {
+        "name": {
+          "en": "Norse",
+          "zh": "北欧"
+        },
+        "title": {
+          "en": "Morning dew",
+          "zh": "清晨的露水"
+        },
+        "text": {
+          "en": "As Surtr’s fire swept the world, the two survivors hidden in a grove lived on morning dew.",
+          "zh": "苏尔特尔的烈火席卷天地时，两位幸存者躲进树林，靠清晨的露水活了下来。"
+        },
+        "source": {
+          "en": "Prose Edda · Gylfaginning, ch. 17 in Anderson’s translation",
+          "zh": "《散文埃达·欺骗古鲁菲》安德森译本，第 17 章"
+        },
+        "url": "https://en.wikisource.org/wiki/The_Younger_Edda_%28tr._Anderson%29/The_Fooling_of_Gylfe/Chapter_17"
+      }
+    ]
+  },
+  "water": {
+    "question": {
+      "en": "How did people learn of the coming flood?",
+      "zh": "洪水来临前，人们是怎么得到消息的？"
+    },
+    "rows": [
+      {
+        "name": {
+          "en": "Nahua",
+          "zh": "纳瓦"
+        },
+        "title": {
+          "en": "A divine summons",
+          "zh": "神的召唤"
+        },
+        "text": {
+          "en": "Titlacahuan called Tata and Nene to him and told them what to do when the sky began to fall.",
+          "zh": "提特拉卡万把塔塔和内内唤到跟前，叮嘱他们天开始下沉时该怎么做。"
+        },
+        "source": {
+          "en": "Legend of the Suns (1558) · p. 120",
+          "zh": "《诸太阳传说》（1558 年）第 120 页"
+        },
+        "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/000_04_03_LeyendaSoles.pdf#page=3"
+      },
+      {
+        "name": {
+          "en": "Mesopotamia",
+          "zh": "美索不达米亚"
+        },
+        "title": {
+          "en": "A reed wall",
+          "zh": "芦苇墙"
+        },
+        "text": {
+          "en": "Ea spoke to the wall of a reed house so that Utnapishtim could hear what the gods had decided.",
+          "zh": "埃阿对着芦苇屋的墙壁说话，让乌特纳皮什提姆听见众神的决定。"
+        },
+        "source": {
+          "en": "Epic of Gilgamesh · Tablet XI, lines 19–31",
+          "zh": "《吉尔伽美什史诗》第十一泥板 19–31 行"
+        },
+        "url": "https://www.sjsu.edu/people/cynthia.rostankowski/courses/HUM177AF17/Lecture%2001%20Epic%20of%20Gilgamesh%20-%20Tablet%20XI.pdf#page=1"
+      },
+      {
+        "name": {
+          "en": "Hebrew Bible",
+          "zh": "希伯来圣经"
+        },
+        "title": {
+          "en": "A promise to Noah",
+          "zh": "给诺亚的承诺"
+        },
+        "text": {
+          "en": "God told Noah that a flood was coming and promised to make a covenant with him.",
+          "zh": "上帝告诉诺亚，洪水即将来临，并应许要与他立约。"
+        },
+        "source": {
+          "en": "Genesis · 6:13–18",
+          "zh": "《创世记》6:13–18"
+        },
+        "url": "https://bible.usccb.org/bible/genesis/6"
+      }
+    ]
+  },
+  "movement": {
+    "question": {
+      "en": "How will our world end?",
+      "zh": "我们的世界将怎样终结？"
+    },
+    "rows": [
+      {
+        "name": {
+          "en": "Nahua",
+          "zh": "纳瓦"
+        },
+        "title": {
+          "en": "Earthquakes and famine",
+          "zh": "地震与饥荒"
+        },
+        "text": {
+          "en": "The elders say that earthquakes and famine will bring our world to an end.",
+          "zh": "长者们说，到了运动之纪的末尾，大地会震动，饥荒也将降临，人类就此消亡。"
+        },
+        "source": {
+          "en": "Annals of Cuauhtitlan · quoted in Moreno de los Arcos, p. 195",
+          "zh": "《夸乌蒂特兰编年史》，引自莫雷诺·德洛斯阿尔科斯，第 195 页"
+        },
+        "url": "https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625#page=13"
+      },
+      {
+        "name": {
+          "en": "Norse",
+          "zh": "北欧"
+        },
+        "title": {
+          "en": "A darkened sun",
+          "zh": "黯淡的太阳"
+        },
+        "text": {
+          "en": "In the seeress’s vision, the sun goes dark, the land sinks into the sea and the stars fall from the sky.",
+          "zh": "女先知看见太阳变黑，陆地沉入大海，群星纷纷从天空坠落。"
+        },
+        "source": {
+          "en": "Poetic Edda · Völuspá, stanza 57 (Bellows)",
+          "zh": "《诗体埃达·女占卜者的预言》贝洛斯译本，第 57 节"
+        },
+        "url": "https://en.wikisource.org/wiki/The_Poetic_Edda_(tr._Bellows)/Voluspo"
+      },
+      {
+        "name": {
+          "en": "Christian",
+          "zh": "基督教"
+        },
+        "title": {
+          "en": "The heavens dissolve",
+          "zh": "诸天消逝"
+        },
+        "text": {
+          "en": "The second letter of Peter foretells a great roar as the heavens pass away and fire dissolves the elements.",
+          "zh": "《彼得后书》预言，诸天将在轰鸣中消逝，构成万物的元素将在烈火中熔化。"
+        },
+        "source": {
+          "en": "2 Peter · 3:7–13 (KJV)",
+          "zh": "《彼得后书》3:7–13（英王钦定本）"
+        },
+        "url": "https://www.biblegateway.com/passage/?search=2%20Peter%203%3A7-13&version=KJV"
+      }
+    ]
+  }
+}

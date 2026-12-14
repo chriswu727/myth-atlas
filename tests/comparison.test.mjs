@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { comparisonSelection, sharedTags } from "../src/lib/comparison.ts";
+import { comparisonSelection, comparisonStep, sharedTags, stageHeading } from "../src/lib/comparison.ts";
 
 const topic = JSON.parse(
   readFileSync(new URL("../data/comparisons/flood.json", import.meta.url)),
@@ -51,6 +51,28 @@ test("every comparison event has a unique stable ID, a valid source and bilingua
   }
 });
 
+test("four bilingual ages cover every stage exactly once in reading order and preserve deep links", () => {
+  const defaults = { flood: "recede", renewal: "ending", "sunken-worlds": "world" };
+  for (const [id, start] of Object.entries(defaults)) {
+    const comparison = JSON.parse(
+      readFileSync(new URL(`../data/comparisons/${id}.json`, import.meta.url)),
+    );
+    assert.equal(comparison.ages.length, 4, id);
+    for (const age of comparison.ages) {
+      assert.ok(age.title.zh.trim() && age.title.en.trim(), id);
+      assert.ok(age.steps.length > 0, id);
+    }
+    const steps = comparison.ages.flatMap((age) => age.steps);
+    assert.equal(new Set(steps).size, steps.length, id);
+    assert.deepEqual(steps, comparison.steps.map((step) => step.id), id);
+    for (const [index, step] of steps.entries()) {
+      assert.equal(comparisonStep(comparison, step), index, step);
+    }
+    assert.equal(steps[comparisonStep(comparison, null)], start, id);
+    assert.equal(steps[comparisonStep(comparison, "unknown")], start, id);
+  }
+});
+
 test("untrusted URL selections cannot create duplicate, missing or singleton columns", () => {
   assert.deepEqual(comparisonSelection(topic, "noah,noah,yu,unknown"), [
     "noah",
@@ -58,6 +80,23 @@ test("untrusted URL selections cannot create duplicate, missing or singleton col
   ]);
   assert.equal(comparisonSelection(topic, "unknown").length, 4);
   assert.equal(comparisonSelection(topic, "noah").length, 4);
+});
+
+test("guided comparisons keep valid deep links and open on a specific parallel", () => {
+  assert.equal(topic.steps[comparisonStep(topic, "refuge")].id, "refuge");
+  assert.equal(topic.steps[comparisonStep(topic, null)].id, "recede");
+  assert.equal(topic.steps[comparisonStep(topic, "unknown")].id, "recede");
+  const renewal = JSON.parse(
+    readFileSync(new URL("../data/comparisons/renewal.json", import.meta.url)),
+  );
+  assert.equal(renewal.steps[comparisonStep(renewal, "recede")].id, "ending");
+  for (const comparison of [topic, renewal]) {
+    for (const step of comparison.steps) {
+      assert.ok(step.parallel.zh.trim() && step.parallel.en.trim());
+      assert.ok(sharedTags(comparison.stories, step.id).size > 0);
+    }
+  }
+  assert.deepEqual([...sharedTags(renewal.stories, "return")], ["rising"]);
 });
 
 test("shared detail highlights follow the selected stories and the current stage", () => {
@@ -70,6 +109,26 @@ test("shared detail highlights follow the selected stories and the current stage
   );
   assert.ok(!sharedTags(noahAndYu, "refuge").has("vessel"));
   assert.ok(sharedTags(noahAndYu, "renewal").has("people"));
+});
+
+test("landfall asks about birds only when both bird accounts are present", () => {
+  const step = topic.steps.find((s) => s.id === "recede");
+  for (const locale of ["en", "zh"]) {
+    for (let mask = 0; mask < 1 << topic.stories.length; mask++) {
+      const stories = topic.stories.filter((_, i) => mask & (1 << i));
+      if (stories.length < 2) continue;
+      const ids = stories.map((story) => story.id);
+      const { question, lead } = stageHeading(topic, step, stories, locale);
+      assert.equal(
+        question === step.question[locale],
+        ids.includes("utnapishtim") && ids.includes("noah"),
+      );
+      assert.ok(lead.trim());
+      if (ids.length === 2 && ids.includes("yu")) {
+        assert.match(lead, locale === "en" ? /Yu/ : /禹/);
+      }
+    }
+  }
 });
 
 test("comparison alignment leaves Yu's opening disaster and unstated cause intact", () => {

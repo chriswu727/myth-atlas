@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { cache } from 'react';
+import { isEditorialImage } from './image-provenance';
 import type { Cosmogony, Entry, EntryCardData, L, Locale, Tradition, TraditionFull } from './types';
 
 const DATA = join(process.cwd(), 'data');
@@ -120,7 +121,7 @@ export function toCardData(e: Entry, locale: Locale): EntryCardData {
           file: displayImage.file,
           width: displayImage.width,
           height: displayImage.height,
-          kind: e.coverImage ? 'reconstruction' : 'archive',
+          kind: isEditorialImage(displayImage) ? 'reconstruction' : 'archive',
         }
       : null,
     geo: e.geo ? { lat: e.geo.lat, lon: e.geo.lon } : null,

@@ -1,70 +1,100 @@
 {
   "id": "flood",
+  "ages": [
+    { "title": { "zh": "预兆", "en": "Omens" }, "steps": ["cause", "warning"] },
+    { "title": { "zh": "洪水", "en": "Deluge" }, "steps": ["refuge", "deluge"] },
+    { "title": { "zh": "水退", "en": "Landfall" }, "steps": ["recede"] },
+    { "title": { "zh": "新生", "en": "Renewal" }, "steps": ["renewal"] }
+  ],
   "steps": [
     {
       "id": "cause",
       "title": {
         "zh": "缘由",
-        "en": "The cause"
+        "en": "Cause"
+      },
+      "parallel": {
+        "zh": "两河、希腊和《创世记》里的洪水，都始于神的决定。至于神为什么这么做，三篇故事里只有一篇说得分明。",
+        "en": "Three floods begin with a divine decision. Only one of those stories tells us why."
       },
       "question": {
-        "zh": "水为什么成为灾难？",
-        "en": "Why does the flood happen?"
+        "zh": "洪水为何而来？",
+        "en": "Why did the flood come?"
       }
     },
     {
       "id": "warning",
       "title": {
-        "zh": "转折",
-        "en": "The turning point"
+        "zh": "预警",
+        "en": "Warning"
+      },
+      "parallel": {
+        "zh": "三位幸存者都在洪水来临前得到了警告。其中有一句话，竟不是对人说的。",
+        "en": "Three survivors get word in time to prepare. One warning isn’t even addressed to a person."
       },
       "question": {
-        "zh": "谁得到消息，谁开始行动？",
-        "en": "Who is warned, or takes action?"
+        "zh": "谁传来了警讯？",
+        "en": "Who gave the warning?"
       }
     },
     {
       "id": "refuge",
       "title": {
-        "zh": "保存生命",
-        "en": "Keeping life"
+        "zh": "避难",
+        "en": "Shelter"
+      },
+      "parallel": {
+        "zh": "两河史诗和《创世记》里，人们都带着家人和动物登上了船。希腊夫妇的容身之处就小得多了。",
+        "en": "In Gilgamesh and Genesis, whole families board boats with their animals. The Greek couple find shelter in something much smaller."
       },
       "question": {
-        "zh": "人们如何渡过灾难？",
-        "en": "How do people survive?"
+        "zh": "人们到哪里避难？",
+        "en": "Where did people take shelter?"
       }
     },
     {
       "id": "deluge",
       "title": {
-        "zh": "水中的世界",
-        "en": "A world in water"
+        "zh": "洪水",
+        "en": "Deluge"
+      },
+      "parallel": {
+        "zh": "《创世记》和希腊神话都写到了高山。水涨起来，山顶还能不能避难？",
+        "en": "Both Genesis and the Greek story measure the flood against the mountains. Would the peaks be high enough to offer shelter?"
       },
       "question": {
-        "zh": "洪水改变了什么？",
-        "en": "What does the water change?"
+        "zh": "洪水淹到了哪里？",
+        "en": "How far did the flood reach?"
       }
     },
     {
       "id": "recede",
       "title": {
-        "zh": "水退之后",
-        "en": "When water recedes"
+        "zh": "水退",
+        "en": "Landfall"
+      },
+      "parallel": {
+        "zh": "《吉尔伽美什》和《创世记》里，船都停在了山上。两位幸存者都放出了鸟，想知道陆地是否已经露出水面。",
+        "en": "In Gilgamesh and Genesis, a boat comes to rest on a mountain. Both survivors send out birds to look for dry land."
       },
       "question": {
-        "zh": "如何重新接近土地？",
-        "en": "How does land become accessible?"
+        "zh": "哪只鸟没有飞回来？",
+        "en": "Which bird never came back?"
       }
     },
     {
       "id": "renewal",
       "title": {
-        "zh": "此后的生活",
-        "en": "Life afterwards"
+        "zh": "新生",
+        "en": "Renewal"
+      },
+      "parallel": {
+        "zh": "在两河史诗、《创世记》和希腊神话里，幸存者上岸后都献了祭。此后，三个故事各有各的结局。",
+        "en": "In the Mesopotamian, Hebrew and Greek stories, the survivors make an offering on dry land. What follows is different each time."
       },
       "question": {
-        "zh": "故事怎样走向新的生活？",
-        "en": "What kind of future follows?"
+        "zh": "洪水过后，人们迎来了什么？",
+        "en": "What came after the flood?"
       }
     }
   ],
@@ -190,7 +220,7 @@
         "en": "Mesopotamia"
       },
       "account": {
-        "zh": "乌特纳皮什提的回忆",
+        "zh": "乌特纳皮什提姆的回忆",
         "en": "Utnapishtim remembers"
       },
       "color": "#315e60",
@@ -207,7 +237,7 @@
           "id": "utnapishtim-cause",
           "step": "cause",
           "title": {
-            "zh": "众神决意降洪水",
+            "zh": "众神的决定",
             "en": "The gods decide"
           },
           "text": {
@@ -228,11 +258,11 @@
           "id": "utnapishtim-warning",
           "step": "warning",
           "title": {
-            "zh": "埃阿向芦墙泄露消息",
-            "en": "Ea speaks to the wall"
+            "zh": "芦墙传话",
+            "en": "The reed wall"
           },
           "text": {
-            "zh": "埃阿向芦墙传话，乌特纳皮什提由此获知造船保全生命的办法。",
+            "zh": "埃阿对着芦苇墙说话，让乌特纳皮什提姆听见造船逃生的办法。",
             "en": "Ea addresses the reed wall, letting Utnapishtim learn how to preserve life."
           },
           "status": "attested",
@@ -249,8 +279,8 @@
           "id": "utnapishtim-refuge",
           "step": "refuge",
           "title": {
-            "zh": "亲眷、工匠与动物登船",
-            "en": "A boat for living beings"
+            "zh": "工匠也登船",
+            "en": "Craftspeople aboard"
           },
           "text": {
             "zh": "他让亲眷、工匠和动物上船，封闭入口。",
@@ -272,8 +302,8 @@
           "id": "utnapishtim-deluge",
           "step": "deluge",
           "title": {
-            "zh": "风暴席卷，众神也惊惧",
-            "en": "The gods fear the storm"
+            "zh": "众神也害怕",
+            "en": "Even the gods flee"
           },
           "text": {
             "zh": "风暴淹没大地，众神惊惧退避；幸存者面对灾后的死寂。",
@@ -293,8 +323,8 @@
           "id": "utnapishtim-recede",
           "step": "recede",
           "title": {
-            "zh": "山上停船，放鸟探水",
-            "en": "A mountain and three birds"
+            "zh": "乌鸦",
+            "en": "The raven"
           },
           "text": {
             "zh": "船停在尼穆什山；鸽子和燕子飞回，乌鸦没有返回。",
@@ -315,8 +345,8 @@
           "id": "utnapishtim-renewal",
           "step": "renewal",
           "title": {
-            "zh": "献祭之后，夫妇获得永生",
-            "en": "An exceptional immortality"
+            "zh": "夫妇得永生",
+            "en": "Immortality for two"
           },
           "text": {
             "zh": "他献祭，随后与妻子获赐如神的生命，远居诸河之口。",
@@ -358,8 +388,8 @@
           "id": "noah-cause",
           "step": "cause",
           "title": {
-            "zh": "世界充满强暴",
-            "en": "A world filled with violence"
+            "zh": "遍地强暴",
+            "en": "A violent world"
           },
           "text": {
             "zh": "叙事把灾难与人类的罪恶、地上的强暴联系起来，神决定毁灭有血肉的生命。",
@@ -379,8 +409,8 @@
           "id": "noah-warning",
           "step": "warning",
           "title": {
-            "zh": "诺亚领受造舟指示",
-            "en": "Noah is instructed"
+            "zh": "神的嘱咐",
+            "en": "God’s instructions"
           },
           "text": {
             "zh": "诺亚被告知将有洪水，并得到造方舟、储备食物和保全生命的指示。",
@@ -400,8 +430,8 @@
           "id": "noah-refuge",
           "step": "refuge",
           "title": {
-            "zh": "一家人与各类活物",
-            "en": "A family and other creatures"
+            "zh": "一家人进方舟",
+            "en": "Noah’s ark"
           },
           "text": {
             "zh": "诺亚携妻子、三个儿子及儿媳进入方舟，动物也被带入其中。",
@@ -423,8 +453,8 @@
           "id": "noah-deluge",
           "step": "deluge",
           "title": {
-            "zh": "泉源与天窗一同打开",
-            "en": "The deep and the heavens open"
+            "zh": "高山没入水中",
+            "en": "Mountains underwater"
           },
           "text": {
             "zh": "大渊的泉源裂开，雨降四十昼夜；叙事中的高山被洪水覆盖。",
@@ -444,12 +474,12 @@
           "id": "noah-recede",
           "step": "recede",
           "title": {
-            "zh": "亚拉腊群山与橄榄叶",
-            "en": "Ararat and the olive leaf"
+            "zh": "鸽子",
+            "en": "The dove"
           },
           "text": {
-            "zh": "方舟停在亚拉腊群山。诺亚放出乌鸦，又多次放出鸽子，观察水退的迹象。",
-            "en": "The ark rests on the mountains of Ararat. Noah releases a raven and repeatedly a dove to test conditions."
+            "zh": "方舟停在亚拉腊群山。诺亚先放乌鸦，再放鸽子。鸽子第二次衔回橄榄叶，第三次没有回来。",
+            "en": "The ark rests on the mountains of Ararat. Noah sends out a raven, then a dove. On its second flight the dove brings back an olive leaf. On its third, it stays away."
           },
           "status": "attested",
           "tags": [
@@ -466,8 +496,8 @@
           "id": "noah-renewal",
           "step": "renewal",
           "title": {
-            "zh": "虹成为立约的记号",
-            "en": "A covenant marked by a rainbow"
+            "zh": "立约的虹",
+            "en": "The rainbow"
           },
           "text": {
             "zh": "出舟献祭之后，神赐福一家人繁衍，并以虹作为与一切有血肉者立约的记号。",
@@ -511,8 +541,8 @@
           "id": "deucalion-cause",
           "step": "cause",
           "title": {
-            "zh": "宙斯要终结青铜种族",
-            "en": "Zeus ends the bronze race"
+            "zh": "宙斯的意图",
+            "en": "Zeus’s plan"
           },
           "text": {
             "zh": "本篇说宙斯想要毁灭青铜种族，没有在这段里展开一套具体罪行。",
@@ -532,8 +562,8 @@
           "id": "deucalion-warning",
           "step": "warning",
           "title": {
-            "zh": "普罗米修斯给出建议",
-            "en": "Prometheus gives advice"
+            "zh": "父亲的叮嘱",
+            "en": "A father’s advice"
           },
           "text": {
             "zh": "丢卡利翁听从父亲普罗米修斯的建议，准备木箱与给养。",
@@ -553,12 +583,12 @@
           "id": "deucalion-refuge",
           "step": "refuge",
           "title": {
-            "zh": "夫妇藏身木箱",
-            "en": "A couple in a chest"
+            "zh": "木箱里的夫妇",
+            "en": "A wooden chest"
           },
           "text": {
             "zh": "丢卡利翁与妻子皮拉进入木箱。所选段落没有写他们携带各类动物。",
-            "en": "Deucalion and Pyrrha enter the chest. This passage does not describe boarding animals."
+            "en": "Deucalion and Pyrrha climb into the chest. The passage makes no mention of animals."
           },
           "status": "attested",
           "tags": [
@@ -575,8 +605,8 @@
           "id": "deucalion-deluge",
           "step": "deluge",
           "title": {
-            "zh": "多数人毁灭，亦有登山者",
-            "en": "Destruction and other survivors"
+            "zh": "逃上高山",
+            "en": "Refuge on the peaks"
           },
           "text": {
             "zh": "雨水淹没希腊大部分地区；本篇也提到少数人逃上附近高山。",
@@ -596,8 +626,8 @@
           "id": "deucalion-recede",
           "step": "recede",
           "title": {
-            "zh": "九昼夜后到达帕耳那索斯",
-            "en": "Nine days to Parnassus"
+            "zh": "帕耳那索斯山",
+            "en": "Mount Parnassus"
           },
           "text": {
             "zh": "夫妇漂流九昼夜，抵达帕耳那索斯山，雨停后离开木箱。",
@@ -617,7 +647,7 @@
           "id": "deucalion-renewal",
           "step": "renewal",
           "title": {
-            "zh": "身后的石头变成人",
+            "zh": "石头变成人",
             "en": "Stones become people"
           },
           "text": {
@@ -661,8 +691,8 @@
           "id": "yu-deluge",
           "step": "deluge",
           "title": {
-            "zh": "洪水横流，五谷不登",
-            "en": "Flooded land, failed crops"
+            "zh": "五谷不登",
+            "en": "Crops fail"
           },
           "text": {
             "zh": "故事从尧时的水患讲起：洪水泛滥，草木禽兽繁盛，人的耕作与居处受到威胁。",
@@ -682,8 +712,8 @@
           "id": "yu-cause",
           "step": "cause",
           "title": {
-            "zh": "本段未说明洪水的起因",
-            "en": "No cause given here"
+            "zh": "未述缘由",
+            "en": "No cause given"
           },
           "text": {
             "zh": "这一段没有把洪水解释为神明对人类的惩罚，也没有描述一次降水的命令。",
@@ -701,12 +731,12 @@
           "id": "yu-warning",
           "step": "warning",
           "title": {
-            "zh": "尧举舜，着手治理",
+            "zh": "尧举用舜",
             "en": "Yao appoints Shun"
           },
           "text": {
-            "zh": "行动发生在水患已经出现之后：尧为此忧虑，举用舜来治理。",
-            "en": "Action follows the existing disaster: a concerned Yao appoints Shun to address it."
+            "zh": "尧请舜出面治理时，洪水已经泛滥。",
+            "en": "By the time Yao turns to Shun for help, the flood is already underway."
           },
           "status": "attested",
           "tags": [],
@@ -720,8 +750,8 @@
           "id": "yu-refuge",
           "step": "refuge",
           "title": {
-            "zh": "疏河治水，保全生计",
-            "en": "Making the land habitable"
+            "zh": "禹疏通河道",
+            "en": "Yu clears channels"
           },
           "text": {
             "zh": "禹疏导河道，将水引向江海。这段叙事的重点是恢复可居可耕的土地。",
@@ -741,12 +771,12 @@
           "id": "yu-recede",
           "step": "recede",
           "title": {
-            "zh": "疏导水流通向江海",
-            "en": "Giving water a course"
+            "zh": "引水入海",
+            "en": "Water flows seaward"
           },
           "text": {
-            "zh": "水患通过疏导得到治理；这里没有以船搁浅、鸟不返回来判断水退的环节。",
-            "en": "Channeling resolves the flooding. This passage has no boat landing or bird test."
+            "zh": "禹疏通河道，让洪水流入大海。这里没有放鸟寻找陆地的情节。",
+            "en": "Yu opens channels to carry the floodwaters out to sea. No birds are sent to look for dry land."
           },
           "status": "attested",
           "tags": [
@@ -762,8 +792,8 @@
           "id": "yu-renewal",
           "step": "renewal",
           "title": {
-            "zh": "土地重新供人耕食",
-            "en": "People can cultivate again"
+            "zh": "重回田间",
+            "en": "Back to the fields"
           },
           "text": {
             "zh": "治理之后，人们得以耕食；下文接着讲后稷教民种植五谷。",

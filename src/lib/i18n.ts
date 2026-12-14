@@ -1,15 +1,20 @@
 import type { Category, EntryType, Era, Locale, Motif } from './types';
 
 export const SITE_NAME = { zh: '寰宇神话志', en: 'Myth Atlas' };
+export const SITE_TITLE = { zh: '寰宇神话志 · 世界神话数字博物馆', en: 'Myth Atlas · A Digital Museum of World Mythology' };
+export const LOCALE_KEY = 'myth-atlas-locale';
 
 export const dict = {
   tagline: {
-    zh: '从残卷、神庙与口传深处醒来的寰宇神话志，记诸神、异兽、创世与仍在暗处流传的旧梦',
-    en: "A living codex awakened from ruined scrolls, temples, and oral memory—of gods, monsters, origins, and old dreams still abroad in the dark",
+    zh: '在轮盘上对照各地的洪水、灭世与重生故事，循着地图探访故事发生的地方，或在档案馆里查找神祇、异兽与传说。',
+    en: 'Compare myths of floods, destruction and renewal across cultures. Find stories on the map or browse the library of gods, creatures and legends.',
   },
   nav: {
-    atlas: { zh: '地图', en: 'Atlas' },
-    dex: { zh: '图鉴', en: 'Codex' },
+    wheel: { zh: '轮盘', en: 'Wheel' },
+    atlas: { zh: '地图', en: 'Map' },
+    dex: { zh: '档案馆', en: 'Library' },
+    compare: { zh: '对照', en: 'Compare' },
+    search: { zh: '搜索', en: 'Search' },
     cosmogony: { zh: '创世', en: 'Origins' },
     about: { zh: '关于', en: 'About' },
   },
@@ -39,14 +44,14 @@ export const dict = {
     traditionsCount: { zh: '方古域', en: 'traditions' },
   },
   dex: {
-    title: { zh: '万象图鉴', en: 'The Great Codex' },
-    search: { zh: '搜索名字、称号或关键词…', en: 'Search names, titles, or keywords…' },
+    title: { zh: '档案馆', en: 'Library' },
+    search: { zh: '输入名字、称号或关键词', en: 'Name, title, or keyword' },
     all: { zh: '全部', en: 'All' },
     tradition: { zh: '神话谱系', en: 'Tradition' },
-    type: { zh: '显现之形', en: 'Form' },
-    era: { zh: '传诵纪元', en: 'Age' },
-    results: { zh: '则异闻', en: 'records' },
-    empty: { zh: '群卷寂然，未有名字回应这次叩问。散去迷雾，或换一个真名再试。', en: 'The leaves remain silent; no name answers this invocation. Clear the mist, or try another true name.' },
+    type: { zh: '类别', en: 'Type' },
+    era: { zh: '时代', en: 'Era' },
+    results: { zh: '个条目', en: 'entries' },
+    empty: { zh: '没有找到匹配的条目。请尝试其他名字，或清除筛选条件。', en: 'No entries found. Try another name or clear the filters.' },
     clear: { zh: '清除筛选', en: 'Clear filters' },
   },
   entry: {
@@ -56,7 +61,7 @@ export const dict = {
     sources: { zh: '残卷所据', en: 'Witnessed in' },
     rights: { zh: '文本许可', en: 'Text & derivative license' },
     location: { zh: '故事显现之地', en: 'Where the Tale Appeared' },
-    backToDex: { zh: '退回万象图鉴', en: 'Return to the codex' },
+    backToDex: { zh: '返回档案馆', en: 'Return to the library' },
     imageSource: { zh: '图版来处', en: 'Plate provenance' },
     reconstruction: { zh: '今世复原', en: 'A Likeness Restored' },
     reconstructionNote: {
@@ -84,25 +89,24 @@ export const dict = {
   },
   tradition: {
     entriesIn: { zh: '卷中留名', en: 'Names preserved' },
-    onMap: { zh: '循星迹归返寰宇', en: 'Return by the star-path' },
+    onMap: { zh: '在地图上查看', en: 'View on map' },
   },
   about: {
     title: { zh: '卷后记', en: 'Colophon' },
     method: {
-      zh: '本志从古典、碑铭、祭歌与口传深处拣拾诸神的旧名，也收容都市暗巷中新生的怪谈。每一则以公开文献与研究为锚，逐条留下出典；叙事可以披上夜色，来处却不隐入迷雾。对于仍被敬奉、仍在呼吸的传统，我们只在门槛外记述，不冒称神谕。群卷尚未合拢，新的名字仍会在此显现。',
-      en: 'This codex gathers the old names of gods from classics, inscriptions, ritual songs, and oral memory, and receives the younger hauntings born in city streets. Every record remains anchored to published sources; the telling may wear the night, but its provenance does not vanish into mist.',
+      zh: '同一个故事，换一个讲述者，结局就可能不同。每篇条目末尾都列出了参考文献。在轮盘上，点神话传统的名字就能查看所引版本。并排呈现的故事有相似的情节，不代表它们发生在同一年代或出自同一个源头。',
+      en: 'A story can end differently depending on who tells it. Each library entry lists its sources. On the wheel, select a tradition’s name to see the version we used. We pair stories that share a theme without assuming they share a date or an origin.',
     },
     images: {
-      zh: '卷中诸像分为两层：今世复原循古籍形貌重新显影，古本遗像则取自公有领域的古画、版刻与遗物影像，多由 Wikimedia Commons 等公开馆藏借来微光。二者绝不混作同一类证据；每一幅古图的前世，均记于条目页与下方清单。',
-      en: 'The codex keeps two kinds of likeness apart: contemporary reconstructions shaped from textual descriptions, and historical witnesses drawn from public-domain paintings, engravings, and artifacts. The two are never presented as the same kind of evidence, and every old plate remembers where it came from.',
+      zh: '资料图包括公有领域作品和依照知识共享（Creative Commons）等许可使用的图像。轮盘和部分条目中的 AI 插画是当代创作，并非历史图像。每篇条目的图下都标有图像类型和署名信息。',
+      en: 'Reference images include works in the public domain and images shared under licenses such as Creative Commons. The AI-generated illustrations on the wheel and in some entries are modern interpretations. Each entry identifies its images and gives credit alongside them.',
     },
-    credits: { zh: '诸图来处', en: 'Provenance of the Plates' },
+    credits: { zh: '条目图像出处', en: 'Library image credits' },
   },
   footer: {
-    growing: { zh: '群卷仍在续写', en: 'The leaves are still being written' },
     rights: {
-      zh: '文字取火于公开文献；古像借光于公有收藏，复原图循旧卷重现其形',
-      en: 'Words kindled from published sources; old plates drawn from open collections, restored likenesses shaped from the texts',
+      zh: '文献出处与图像说明',
+      en: 'Sources and image credits',
     },
   },
 } as const;
